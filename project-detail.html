@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Project - Faisal Djukiro</title>
+  <meta name="description" content="Detail proyek dalam portofolio Faisal Djukiro.">
+  <link rel="icon" href="asset/person.jpeg" type="image/jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="project-detail-body">
+  <div id="particles-js" class="particles" aria-hidden="true"></div>
+  <div class="bg-wrapper" aria-hidden="true">
+    <div class="bg-gradient"></div>
+    <div class="bg-pattern"></div>
+    <div class="bg-shapes">
+      <div class="bg-shape bg-shape-1"></div>
+      <div class="bg-shape bg-shape-2"></div>
+      <div class="bg-shape bg-shape-3"></div>
+    </div>
+  </div>
+
+  <nav>
+    <a class="nav-logo" href="index.html#home">FDC</a>
+    <a href="index.html#portfolio">Kembali ke Project</a>
+  </nav>
+
+  <main class="project-detail-page">
+    <a class="project-detail-back" href="index.html#portfolio">← Semua Project</a>
+    <div class="project-detail-heading">
+      <span>DETAIL PROJECT</span>
+      <h1 id="project-detail-title">Project</h1>
+    </div>
+
+    <p id="project-detail-status" class="project-detail-status">Memuat detail proyek...</p>
+
+    <div id="project-detail-content" class="project-detail-layout" hidden>
+      <div id="project-detail-gallery" class="project-detail-gallery" aria-label="Galeri gambar proyek">
+        <p id="project-gallery-status" class="project-detail-gallery-status">Memuat gambar proyek...</p>
+        <div id="project-carousel" class="project-carousel" hidden>
+          <div class="project-carousel-stage">
+            <button id="project-prev" class="project-carousel-arrow project-carousel-prev" type="button" aria-label="Gambar sebelumnya" hidden>‹</button>
+            <button id="project-zoom" class="project-carousel-zoom" type="button" aria-label="Perbesar gambar proyek">
+              <img id="project-image" class="project-detail-image" alt="">
+            </button>
+            <button id="project-next" class="project-carousel-arrow project-carousel-next" type="button" aria-label="Gambar berikutnya" hidden>›</button>
+          </div>
+          <div class="project-carousel-footer">
+            <span id="project-image-caption"></span>
+            <span class="project-carousel-hint">Klik untuk perbesar</span>
+            <span id="project-image-count" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+      <div class="project-detail-copy">
+        <h2>Tentang Proyek</h2>
+        <p id="project-detail-description"></p>
+        <h2>Teknologi</h2>
+        <div id="project-detail-tags" class="project-tags"></div>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="project-lightbox" class="project-lightbox" aria-label="Gambar proyek diperbesar">
+    <button id="project-lightbox-close" class="project-lightbox-close" type="button" aria-label="Tutup gambar">×</button>
+    <button id="project-lightbox-prev" class="project-lightbox-arrow project-lightbox-prev" type="button" aria-label="Gambar sebelumnya" hidden>‹</button>
+    <img id="project-lightbox-image" alt="">
+    <button id="project-lightbox-next" class="project-lightbox-arrow project-lightbox-next" type="button" aria-label="Gambar berikutnya" hidden>›</button>
+    <p id="project-lightbox-count" aria-live="polite"></p>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/projects-data.js"></script>
+  <script src="js/project-images.js"></script>
+  <script src="js/project-detail.js"></script>
+</body>
+
+</html>

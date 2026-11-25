@@ -38,36 +38,47 @@
     </div>
   </div>
 
-  <nav>
-    <div class="nav-logo">FDJ</div>
-    <div class="nav-links">
-      <a href="#home">Beranda</a>
-      <a href="#about">Tentang</a>
-      <a href="#skills">Keahlian</a>
-      <a href="#portfolio">Project</a>
-      <a href="#contact">Kontak</a>
+  <nav class="site-nav" aria-label="Navigasi utama">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#home" aria-label="Faisal Djukiro, kembali ke beranda">
+        <span class="nav-logo-mark">FDC</span>
+      </a>
+      <div class="nav-links" id="main-navigation">
+        <a href="#home" class="active" aria-current="location">Beranda</a>
+        <a href="#about">Tentang</a>
+        <a href="#skills">Keahlian</a>
+        <a href="#portfolio">Project</a>
+        <a href="#contact" class="nav-contact">Kontak <i class="fas fa-arrow-up-right-from-square"
+            aria-hidden="true"></i></a>
+      </div>
+      <button class="mobile-menu-btn" type="button" aria-controls="main-navigation" aria-label="Buka menu navigasi"
+        aria-expanded="false">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
     </div>
-    <button class="mobile-menu-btn" aria-label="Buka menu navigasi" aria-expanded="false">
-      <i class="fas fa-bars"></i>
-    </button>
   </nav>
 
   <header id="home" class="hero">
     <div class="hero-content" data-aos="fade-right">
       <div class="hero-kicker">
-        <span></span>
-        Available for Web & Mobile Projects
+        <span aria-hidden="true"></span>
+        Terbuka untuk proyek web & mobile
       </div>
-      <h1>Hai, saya <span>Faisal Djukiro</span></h1>
-      <div class="typewriter" id="typewriter"></div>
-      <p>Junior Fullstack Developer — Web & Mobile | Frontend & Backend | UI/UX Aware | Mandiri & Kolaboratif</p>
+      <p class="hero-greeting">Halo, saya</p>
+      <h1>Faisal <span>Djukiro.</span></h1>
+      <p class="hero-role"><i class="fas fa-code" aria-hidden="true"></i> <span id="typewriter"
+          class="typewriter">Junior Fullstack Developer</span></p>
+      <p class="hero-description">Saya membangun aplikasi web dan mobile yang rapi, mudah dipakai, dan membantu
+        pekerjaan nyata.</p>
       <div class="btn-group">
-        <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i> HUBUNGI</a>
-        <a href="#portfolio" class="btn btn-outline"><i class="fas fa-layer-group"></i> PROJECT</a>
+        <a href="#portfolio" class="btn btn-primary"><i class="fas fa-layer-group" aria-hidden="true"></i> Lihat
+          Project</a>
+        <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane" aria-hidden="true"></i> Hubungi
+          Saya</a>
       </div>
       <div class="hero-stats" aria-label="Ringkasan pengalaman">
         <div>
-          <strong>18+</strong>
+          <strong>20+</strong>
           <span>Project</span>
         </div>
         <div>
@@ -81,7 +92,12 @@
       </div>
     </div>
     <div class="profile-wrap" data-aos="fade-left">
-      <img src="asset/person.jpeg" alt="Faisal Djukiro" class="profile-pic">
+      <button id="open-profile-photo" class="profile-photo-button" type="button"
+        aria-label="Perbesar foto Faisal Djukiro" aria-haspopup="dialog">
+        <img src="asset/person.jpeg" alt="Faisal Djukiro" class="profile-pic">
+        <span class="profile-photo-hint" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i> Lihat
+          foto</span>
+      </button>
       <div class="profile-badge">
         <i class="fas fa-code"></i>
         <span>Fullstack Developer</span>
@@ -95,49 +111,85 @@
       pekerjaan nyata.</p>
     <div class="about-content">
       <div class="about-text" data-aos="fade-right">
+        <span class="about-eyebrow"><i class="fas fa-circle" aria-hidden="true"></i> Kenali saya lebih dekat</span>
+        <p class="about-intro">
+          Saya <strong>Junior Fullstack Developer</strong> yang membangun aplikasi
+          <strong>web dan mobile</strong>, dari antarmuka hingga backend. Saya juga memperhatikan
+          <strong>UI/UX</strong> agar aplikasi nyaman digunakan dan membantu pekerjaan nyata.
+        </p>
         <p>
-          Saya adalah seorang <strong>Junior Fullstack Developer</strong> yang antusias di bidang
-          <strong>pengembangan web dan mobile</strong>, dengan semangat besar untuk terus belajar dan berkembang.
-          Saya menguasai pengembangan <strong>frontend maupun backend</strong>, serta memiliki ketertarikan dalam
-          <strong>desain UI/UX</strong> untuk menciptakan pengalaman digital yang fungsional dan menarik.
+          Rasa ingin tahu membawa saya ke pengembangan produk digital. Saya senang belajar hal baru,
+          bekerja mandiri maupun bersama tim, dan terus mengasah cara berkomunikasi agar ide serta solusi
+          tersampaikan dengan jelas.
         </p>
 
-        <p>
-          Perjalanan saya di dunia teknologi bermula dari rasa ingin tahu tentang bagaimana aplikasi diciptakan,
-          dan berkembang menjadi <strong>gairah yang kuat</strong> terhadap pengembangan produk digital.
-          Saya mampu <strong>beradaptasi dengan cepat</strong> terhadap teknologi baru, dan senang bekerja dalam
-          <strong>lingkungan kolaboratif</strong>.
-        </p>
+        <div class="about-focus" aria-label="Bidang yang saya tekuni">
+          <span><i class="fas fa-code" aria-hidden="true"></i> Fullstack</span>
+          <span><i class="fas fa-laptop-code" aria-hidden="true"></i> Web & Mobile</span>
+          <span><i class="fas fa-pen-ruler" aria-hidden="true"></i> UI/UX</span>
+        </div>
 
-        <p>
-          Meskipun masih terus mengembangkan <strong>kemampuan komunikasi</strong>, saya terbuka untuk belajar
-          dan meningkatkan diri, termasuk dalam hal bekerja sama dan menyampaikan ide. Saya selalu siap menghadapi
-          tantangan baru yang mendorong saya keluar dari zona nyaman demi pertumbuhan pribadi dan profesional.
-        </p>
-
-        <div class="btn-group" style="margin-top: 2rem;">
-          <a href="asset/cv.pdf" class="btn btn-primary"><i class="fas fa-download"></i> Download CV</a>
+        <div class="about-cv">
+          <span class="about-cv-icon"><i class="fas fa-file-pdf" aria-hidden="true"></i></span>
+          <div class="about-cv-copy">
+            <strong>Curriculum Vitae</strong>
+            <span>Lihat isinya sebelum mengunduh.</span>
+          </div>
+          <button id="open-cv" type="button" class="btn btn-primary">
+            Lihat CV <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </button>
         </div>
       </div>
       <div class="about-illustration" data-aos="fade-left">
-        <img src="asset/ai.png" alt="Web Development Illustration">
+        <img src="asset/about-developer.webp" alt="Ilustrasi meja kerja developer dengan laptop dan tampilan aplikasi"
+          loading="lazy" decoding="async">
       </div>
     </div>
   </section>
 
   <section id="skills">
     <h2 data-aos="fade-right">Keahlian</h2>
-    <p class="section-lead" data-aos="fade-right">Teknologi yang sering saya gunakan untuk membangun frontend, backend,
-      mobile, dan database.</p>
+    <p class="section-lead" data-aos="fade-right">Teknologi yang saya gunakan dan pelajari untuk membangun aplikasi web
+      dan mobile.</p>
+
+    <div class="skill-focus-grid" role="group" aria-label="Fokus keahlian">
+      <div class="skill-focus-card">
+        <span class="skill-focus-icon"><i class="fas fa-laptop-code" aria-hidden="true"></i></span>
+        <span class="skill-focus-number">01 / ANTARMUKA</span>
+        <h3>Web yang nyaman dipakai</h3>
+        <p>Membangun tampilan yang rapi dan responsif, dari struktur halaman sampai interaksi pengguna.</p>
+        <div class="skill-focus-tags"><span>HTML & CSS</span><span>JavaScript</span><span>Vue.js</span></div>
+      </div>
+      <div class="skill-focus-card">
+        <span class="skill-focus-icon"><i class="fas fa-server" aria-hidden="true"></i></span>
+        <span class="skill-focus-number">02 / SISTEM</span>
+        <h3>Backend & data</h3>
+        <p>Menghubungkan fitur aplikasi dengan API dan database agar alur kerja berjalan dengan baik.</p>
+        <div class="skill-focus-tags"><span>PHP</span><span>Laravel</span><span>MySQL</span></div>
+      </div>
+      <div class="skill-focus-card">
+        <span class="skill-focus-icon"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i></span>
+        <span class="skill-focus-number">03 / MOBILE</span>
+        <h3>Aplikasi dalam genggaman</h3>
+        <p>Mengembangkan pengalaman mobile yang praktis dan terhubung dengan layanan aplikasi.</p>
+        <div class="skill-focus-tags"><span>Flutter</span><span>Android Studio</span><span>REST API</span></div>
+      </div>
+    </div>
+
+    <div class="skills-list-heading">
+      <span>DAFTAR KEAHLIAN</span>
+      <h3>Teknologi & kemampuan</h3>
+    </div>
 
     <!-- Markup & Styling -->
-    <h3 class="skill-category">Markup & Styling</h3>
+    <h4 class="skill-category">Tampilan Web</h4>
     <div class="skills-container">
 
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="40">
-        <h3>HTML</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="40" alt=""
+          loading="lazy" decoding="async">
+        <strong class="skill-name">HTML</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 5 dari 5">
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
@@ -147,9 +199,10 @@
       </div>
 
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="40">
-        <h3>CSS</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="40" alt=""
+          loading="lazy" decoding="async">
+        <strong class="skill-name">CSS</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 3,5 dari 5">
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
@@ -160,9 +213,10 @@
       </div>
 
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" width="40">
-        <h3>Bootstrap</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" width="40" alt=""
+          loading="lazy" decoding="async">
+        <strong class="skill-name">Bootstrap</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 3 dari 5">
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
@@ -172,9 +226,10 @@
       </div>
 
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" width="40">
-        <h3>Tailwind CSS</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" width="40"
+          alt="" loading="lazy" decoding="async">
+        <strong class="skill-name">Tailwind CSS</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 1,5 dari 5">
           <i class="fas fa-star"></i>
           <i class="fas fa-star-half-alt"></i>
           <i class="far fa-star"></i>
@@ -184,15 +239,15 @@
         </div>
       </div>
     </div>
-    <br>
     <!-- Programming Language -->
-    <h3 class="skill-category">Programming Language</h3>
+    <h4 class="skill-category">Bahasa Pemrograman</h4>
     <div class="skills-container">
 
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" width="40">
-        <h3>PHP</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" width="40" alt=""
+          loading="lazy" decoding="async">
+        <strong class="skill-name">PHP</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 4 dari 5">
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
@@ -202,9 +257,10 @@
       </div>
 
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="40">
-        <h3>JavaScript</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="40"
+          alt="" loading="lazy" decoding="async">
+        <strong class="skill-name">JavaScript</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 3 dari 5">
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
@@ -214,9 +270,10 @@
       </div>
 
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" width="40">
-        <h3>TypeScript</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" width="40"
+          alt="" loading="lazy" decoding="async">
+        <strong class="skill-name">TypeScript</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 2 dari 5">
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
           <i class="far fa-star"></i>
@@ -226,9 +283,10 @@
       </div>
 
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" width="40">
-        <h3>Java</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" width="40" alt=""
+          loading="lazy" decoding="async">
+        <strong class="skill-name">Java</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 2 dari 5">
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
           <i class="far fa-star"></i>
@@ -238,9 +296,10 @@
       </div>
 
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original.svg" width="40">
-        <h3>Kotlin</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original.svg" width="40" alt=""
+          loading="lazy" decoding="async">
+        <strong class="skill-name">Kotlin</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 1 dari 5">
           <i class="fas fa-star"></i>
           <i class="far fa-star"></i>
           <i class="far fa-star"></i>
@@ -250,9 +309,10 @@
       </div>
 
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="40">
-        <h3>Python</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="40" alt=""
+          loading="lazy" decoding="async">
+        <strong class="skill-name">Python</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 1,5 dari 5">
           <i class="fas fa-star"></i>
           <i class="fas fa-star-half-alt"></i>
           <i class="far fa-star"></i>
@@ -262,9 +322,10 @@
       </div>
 
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg" width="40">
-        <h3>Golang</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg" width="40" alt=""
+          loading="lazy" decoding="async">
+        <strong class="skill-name">Golang</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 2 dari 5">
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
           <i class="far fa-star"></i>
@@ -274,15 +335,14 @@
       </div>
 
     </div>
-
-    <br>
     <!-- Framework -->
-    <h3 class="skill-category">Framework</h3>
+    <h4 class="skill-category">Framework</h4>
     <div class="skills-container">
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/codeigniter/codeigniter-plain.svg" width="40">
-        <h3>CodeIgniter</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/codeigniter/codeigniter-plain.svg" width="40"
+          alt="" loading="lazy" decoding="async">
+        <strong class="skill-name">CodeIgniter</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 4 dari 5">
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
@@ -292,9 +352,10 @@
       </div>
 
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" width="40">
-        <h3>Laravel</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" width="40" alt=""
+          loading="lazy" decoding="async">
+        <strong class="skill-name">Laravel</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 4 dari 5">
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
@@ -304,9 +365,10 @@
       </div>
 
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" width="40">
-        <h3>Express JS</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" width="40" alt=""
+          loading="lazy" decoding="async">
+        <strong class="skill-name">Express JS</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 3 dari 5">
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
@@ -316,9 +378,10 @@
       </div>
 
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" width="40">
-        <h3>Next.js</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" width="40" alt=""
+          loading="lazy" decoding="async">
+        <strong class="skill-name">Next.js</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 0,5 dari 5">
           <i class="fas fa-star-half-alt"></i>
           <i class="far fa-star"></i>
           <i class="far fa-star"></i>
@@ -328,9 +391,10 @@
       </div>
 
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" width="40">
-        <h3>Spring Boot</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" width="40" alt=""
+          loading="lazy" decoding="async">
+        <strong class="skill-name">Spring Boot</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 1 dari 5">
           <i class="fas fa-star"></i>
           <i class="far fa-star"></i>
           <i class="far fa-star"></i>
@@ -340,9 +404,10 @@
       </div>
 
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" width="40">
-        <h3>Vue.js</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" width="40" alt=""
+          loading="lazy" decoding="async">
+        <strong class="skill-name">Vue.js</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 1,5 dari 5">
           <i class="fas fa-star"></i>
           <i class="fas fa-star-half-alt"></i>
           <i class="far fa-star"></i>
@@ -352,18 +417,16 @@
       </div>
 
     </div>
-
-    <br>
 
     <!-- Mobile Development -->
-    <h3 class="skill-category">Mobile Development</h3>
+    <h4 class="skill-category">Pengembangan Mobile</h4>
     <div class="skills-container">
 
       <div class="skill-box">
         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/androidstudio/androidstudio-original.svg"
-          width="40">
-        <h3>Android Studio</h3>
-        <div class="skill-rating">
+          width="40" alt="" loading="lazy" decoding="async">
+        <strong class="skill-name">Android Studio</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 2,5 dari 5">
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
           <i class="fas fa-star-half-alt"></i>
@@ -374,9 +437,10 @@
       </div>
 
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" width="40">
-        <h3>Flutter</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" width="40" alt=""
+          loading="lazy" decoding="async">
+        <strong class="skill-name">Flutter</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 2 dari 5">
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
           <i class="far fa-star"></i>
@@ -387,16 +451,15 @@
       </div>
 
     </div>
-
-    <br>
     <!-- Database -->
-    <h3 class="skill-category">Database</h3>
+    <h4 class="skill-category">Basis Data</h4>
     <div class="skills-container">
 
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" width="40">
-        <h3>MySQL</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" width="40" alt=""
+          loading="lazy" decoding="async">
+        <strong class="skill-name">MySQL</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 4 dari 5">
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
@@ -407,9 +470,9 @@
 
       <div class="skill-box">
         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg"
-          width="40">
-        <h3>SQL Server</h3>
-        <div class="skill-rating">
+          width="40" alt="" loading="lazy" decoding="async">
+        <strong class="skill-name">SQL Server</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 2,5 dari 5">
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
           <i class="fas fa-star-half-alt"></i>
@@ -419,9 +482,10 @@
       </div>
 
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" width="40">
-        <h3>PostgreSQL</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" width="40"
+          alt="" loading="lazy" decoding="async">
+        <strong class="skill-name">PostgreSQL</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 1,5 dari 5">
           <i class="fas fa-star"></i>
           <i class="fas fa-star-half-alt"></i>
           <i class="far fa-star"></i>
@@ -431,9 +495,10 @@
       </div>
 
       <div class="skill-box">
-        <img src="https://cdn.worldvectorlogo.com/logos/microsoft-access-2013.svg" width="40">
-        <h3>Ms Access</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.worldvectorlogo.com/logos/microsoft-access-2013.svg" width="40" alt="" loading="lazy"
+          decoding="async">
+        <strong class="skill-name">Ms Access</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 2 dari 5">
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
           <i class="far fa-star"></i>
@@ -443,9 +508,10 @@
       </div>
 
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg" width="40">
-        <h3>Supabase</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg" width="40" alt=""
+          loading="lazy" decoding="async">
+        <strong class="skill-name">Supabase</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 1 dari 5">
           <i class="fas fa-star"></i>
           <i class="far fa-star"></i>
           <i class="far fa-star"></i>
@@ -455,9 +521,10 @@
       </div>
 
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-original.svg" width="40">
-        <h3>Firebase</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-original.svg" width="40" alt=""
+          loading="lazy" decoding="async">
+        <strong class="skill-name">Firebase</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 1 dari 5">
           <i class="fas fa-star"></i>
           <i class="far fa-star"></i>
           <i class="far fa-star"></i>
@@ -467,16 +534,15 @@
       </div>
 
     </div>
-
-    <br>
     <!-- Tools -->
-    <h3 class="skill-category">Tools</h3>
+    <h4 class="skill-category">Alat Kerja</h4>
     <div class="skills-container">
 
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" width="40">
-        <h3>GitHub</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" width="40" alt=""
+          loading="lazy" decoding="async">
+        <strong class="skill-name">GitHub</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 3 dari 5">
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
@@ -486,16 +552,15 @@
       </div>
 
     </div>
-
-    <br>
     <!-- Design -->
-    <h3 class="skill-category">Design</h3>
+    <h4 class="skill-category">Desain</h4>
     <div class="skills-container">
 
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-plain.svg" width="40">
-        <h3>Photoshop</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-plain.svg" width="40" alt=""
+          loading="lazy" decoding="async">
+        <strong class="skill-name">Photoshop</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 2 dari 5">
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
           <i class="far fa-star"></i>
@@ -505,9 +570,10 @@
       </div>
 
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" width="40">
-        <h3>Figma</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" width="40" alt=""
+          loading="lazy" decoding="async">
+        <strong class="skill-name">Figma</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 1 dari 5">
           <i class="fas fa-star"></i>
           <i class="far fa-star"></i>
           <i class="far fa-star"></i>
@@ -517,9 +583,10 @@
       </div>
 
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/xd/xd-plain.svg" width="40">
-        <h3>Adobe XD</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/xd/xd-plain.svg" width="40" alt="" loading="lazy"
+          decoding="async">
+        <strong class="skill-name">Adobe XD</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 1 dari 5">
           <i class="fas fa-star"></i>
           <i class="far fa-star"></i>
           <i class="far fa-star"></i>
@@ -529,9 +596,10 @@
       </div>
 
       <div class="skill-box">
-        <img src="https://cdn.jsdelivr.net/gh/callback-io/allogo@main/public/logos/canva/icon.svg" width="40">
-        <h3>Canva</h3>
-        <div class="skill-rating">
+        <img src="https://cdn.jsdelivr.net/gh/callback-io/allogo@main/public/logos/canva/icon.svg" width="40" alt=""
+          loading="lazy" decoding="async">
+        <strong class="skill-name">Canva</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 1 dari 5">
           <i class="fas fa-star"></i>
           <i class="far fa-star"></i>
           <i class="far fa-star"></i>
@@ -541,16 +609,14 @@
       </div>
 
     </div>
-
-    <br>
     <!-- Soft Skills -->
-    <h3 class="skill-category">Soft Skills</h3>
+    <h4 class="skill-category">Cara Kerja</h4>
     <div class="skills-container">
 
       <div class="skill-box">
         <i class="fas fa-user"></i>
-        <h3>Mandiri</h3>
-        <div class="skill-rating">
+        <strong class="skill-name">Mandiri</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 5 dari 5">
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
@@ -561,8 +627,8 @@
 
       <div class="skill-box">
         <i class="fas fa-users"></i>
-        <h3>Kerja Tim</h3>
-        <div class="skill-rating">
+        <strong class="skill-name">Kerja Tim</strong>
+        <div class="skill-rating" role="img" aria-label="Penilaian diri: 4,5 dari 5">
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
@@ -577,358 +643,10 @@
 
   <section id="portfolio">
     <h2 data-aos="fade-right">Project</h2>
-    <p class="section-lead" data-aos="fade-right">Beberapa project yang pernah saya kerjakan, dari sistem informasi,
-      aplikasi rumah sakit, hingga aplikasi mobile.</p>
-    <div class="portfolio-grid">
-
-      <div class="project-card" data-aos="fade-up">
-        <div class="project-icon"><i class="fas fa-newspaper"></i></div>
-        <div class="project-info">
-          <h3>Portal Berita</h3>
-          <p>Proyek pengembangan portal berita yang saya kerjakan secara end-to-end, mulai dari perancangan UI/UX hingga
-            implementasi frontend dan backend. Aplikasi dirancang dengan tampilan yang responsif, mudah digunakan, dan
-            mendukung pengelolaan konten berita secara efisien.</p>
-          <div class="project-tags">
-            <span class="tag">Bootstrap</span>
-            <span class="tag">CodeIgniter</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">MySQL</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card" data-aos="fade-up" data-aos-delay="100">
-        <div class="project-icon"><i class="fas fa-map-location-dot"></i></div>
-        <div class="project-info">
-          <h3>Sistem Informasi Wisata</h3>
-          <p>Saya mengembangkan sistem informasi pariwisata yang terdiri dari platform web dan aplikasi mobile. Website
-            dirancang untuk menampilkan informasi destinasi, aktivitas, dan layanan wisata secara visual dan informatif.
-            Sementara itu, aplikasi mobile berbasis Java memungkinkan pengguna melihat lokasi wisata secara langsung
-            melalui integrasi peta. Fokus utama ada pada desain responsif, navigasi intuitif, dan pengalaman pengguna
-            yang modern.</p>
-          <div class="project-tags">
-            <span class="tag">Bootstrap</span>
-            <span class="tag">CodeIgniter</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">JAVA</span>
-            <span class="tag">XML</span>
-            <span class="tag">MySQL</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card" data-aos="fade-up" data-aos-delay="200">
-        <div class="project-icon"><i class="fas fa-clinic-medical"></i></div>
-        <div class="project-info">
-          <h3>KLINIK BPK</h3>
-          <p>Sistem informasi klinik yang saya kembangkan mencakup manajemen penjualan obat, pengelolaan stok, serta
-            pencatatan pagu masuk dan keluar secara terstruktur. Aplikasi ini dirancang untuk memudahkan operasional
-            harian klinik dengan tampilan yang modern, user-friendly, dan terintegrasi penuh antara frontend dan
-            backend.</p>
-          <div class="project-tags">
-            <span class="tag">Bootstrap</span>
-            <span class="tag">CodeIgniter</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">MySQL</span>
-          </div>
-        </div>
-      </div>
-
-
-      <div class="project-card" data-aos="fade-up" data-aos-delay="300">
-        <div class="project-icon"><i class="fas fa-box-archive"></i></div>
-        <div class="project-info">
-          <h3>Arsip Digital</h3>
-          <p>Sistem arsip digital yang dikembangkan untuk mendukung pengelolaan dokumen di lingkungan kantor Badan
-            Pemeriksa Keuangan(BPK). Setiap berkas fisik dilengkapi barcode unik yang dapat dipindai untuk memudahkan
-            pelacakan dan pencarian arsip secara cepat dan akurat. Aplikasi ini mendukung login multi-user dengan hak
-            akses berbeda untuk administrator, staf, dan pimpinan, serta dilengkapi antarmuka yang modern dan mudah
-            digunakan.</p>
-          <div class="project-tags">
-            <span class="tag">Bootstrap</span>
-            <span class="tag">CodeIgniter</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">MySQL</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card" data-aos="fade-up" data-aos-delay="400">
-        <div class="project-icon"><i class="fas fa-bus"></i></div>
-        <div class="project-info">
-          <h3>Pelacakan Rute Bus BRT</h3>
-          <p>Aplikasi Android untuk pelacakan rute Bus BRT secara real-time menggunakan integrasi Google Maps dan
-            Firebase. Aplikasi ini memungkinkan pengguna mengetahui posisi bus saat ini dan memberikan estimasi waktu
-            kedatangan di halte berikutnya. Sistem ini dirancang untuk meningkatkan kenyamanan dan efisiensi penumpang
-            dalam menggunakan layanan transportasi umum.</p>
-          <div class="project-tags">
-            <span class="tag">XML</span>
-            <span class="tag">Java</span>
-            <span class="tag">Google Maps Api</span>
-            <span class="tag">Firebase</span>
-            <span class="tag">MySQL</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card" data-aos="fade-up" data-aos-delay="500">
-        <div class="project-icon"><i class="fas fa-screwdriver-wrench"></i></div>
-        <div class="project-info">
-          <h3>Sistem Deteksi Kerusakan Mesin Cuci</h3>
-          <p>Aplikasi yang dikembangkan untuk mendeteksi kerusakan pada mesin cuci secara otomatis menggunakan metode
-            Forward Scanning. Sistem ini menganalisis gejala atau input dari pengguna untuk mengidentifikasi kemungkinan
-            jenis kerusakan, membantu teknisi atau pengguna dalam melakukan diagnosis awal secara cepat dan akurat.</p>
-          <div class="project-tags">
-            <span class="tag">Bootstrap</span>
-            <span class="tag">CodeIgniter</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">Forward Scanning</span>
-            <span class="tag">MySQL</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card" data-aos="fade-up" data-aos-delay="600">
-        <div class="project-icon"><i class="fas fa-cake-candles"></i></div>
-        <div class="project-info">
-          <h3>Pemesanan Kue Tart</h3>
-          <p>Aplikasi pemesanan kue tart berbasis web dan mobile yang memungkinkan pelanggan untuk memilih desain,
-            ukuran, dan tanggal pengambilan kue secara fleksibel. Sistem ini dilengkapi dengan fitur katalog produk,
-            pemesanan online, notifikasi status pesanan, serta dashboard admin untuk mengelola pesanan secara efisien.
-          </p>
-          <div class="project-tags">
-            <span class="tag">Bootstrap</span>
-            <span class="tag">CodeIgniter</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">MySQL</span>
-            <span class="tag">Java</span>
-            <span class="tag">XML</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card" data-aos="fade-up" data-aos-delay="800">
-        <div class="project-icon"><i class="fas fa-volume-high"></i></div>
-        <div class="project-info">
-          <h3>Call Antrian</h3>
-          <p>Sistem pemanggilan antrian berbasis web yang saya kembangkan untuk mendukung proses pelayanan pasien di
-            rumah sakit atau klinik. Aplikasi ini menggunakan WebSocket untuk pemanggilan nomor antrian secara real-time
-            dan terhubung langsung dengan layar tampilan serta suara pemanggil. Sistem juga terintegrasi dengan database
-            untuk memantau status antrian dan memudahkan petugas dalam mengelola antrean secara efisien.</p>
-          <div class="project-tags">
-            <span class="tag">Bootstrap</span>
-            <span class="tag">CodeIgniter</span>
-            <span class="tag">WebSocket</span>
-            <span class="tag">MySQL</span>
-          </div>
-        </div>
-      </div>
-      <div class="project-card" data-aos="fade-up" data-aos-delay="1400">
-        <div class="project-icon"><i class="fas fa-truck-medical"></i></div>
-        <div class="project-info">
-          <h3>Sistem Informasi Ambulance</h3>
-          <p>
-            Sistem Informasi Ambulance ini dikembangkan untuk membantu pengelolaan
-            layanan ambulance di rumah sakit secara digital. Sistem ini mencatat
-            permintaan layanan ambulance, data pasien, tujuan perjalanan, serta
-            menghitung jarak tempuh menggunakan peta (maps) untuk menentukan biaya
-            layanan secara otomatis. Selain itu, sistem juga mendukung pencatatan
-            pembayaran, riwayat perjalanan ambulance, serta laporan operasional
-            sehingga proses administrasi menjadi lebih cepat, akurat, dan terintegrasi.
-          </p>
-
-          <div class="project-tags">
-            <span class="tag">Bootstrap</span>
-            <span class="tag">Php Native</span>
-            <span class="tag">MySQL</span>
-            <span class="tag">Maps API</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card" data-aos="fade-up" data-aos-delay="1000">
-        <div class="project-icon"><i class="fas fa-hospital"></i></div>
-        <div class="project-info">
-          <h3>SIMRS KHANZA</h3>
-          <p>Pengembangan dan upgrade pada Sistem Informasi Manajemen Rumah Sakit (SIMRS) berbasis open source KHANZA.
-            Fokus pekerjaan saya meliputi penyesuaian modul sesuai kebutuhan rumah sakit, integrasi laporan menggunakan
-            JasperReports, perbaikan bug, serta peningkatan performa sistem. Sistem ini digunakan untuk mengelola data
-            pasien, rekam medis, pelayanan rawat inap/jalan, hingga laporan administratif.</p>
-          <div class="project-tags">
-            <span class="tag">Java</span>
-            <span class="tag">PHP</span>
-            <span class="tag">JasperReports</span>
-            <span class="tag">MySQL</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card" data-aos="fade-up" data-aos-delay="1000">
-        <div class="project-icon"><i class="fas fa-calculator"></i></div>
-        <div class="project-info">
-          <h3>Jasa Pelayanan Rumah Sakit</h3>
-          <p>Website ini dikembangkan untuk menghitung jasa medis di RS AloeI Saboe. Sistem ini membantu proses
-            perhitungan pembagian jasa pelayanan medis bagi dokter dan tenaga kesehatan berdasarkan data pelayanan rumah
-            sakit secara akurat dan efisien.</p>
-          <div class="project-tags">
-            <span class="tag">Bootstrap</span>
-            <span class="tag">CodeIgniter</span>
-            <span class="tag">Java Script</span>
-            <span class="tag">MySQL</span>
-          </div>
-        </div>
-      </div>
-      <div class="project-card" data-aos="fade-up" data-aos-delay="1500">
-        <div class="project-icon"><i class="fas fa-link"></i></div>
-        <div class="project-info">
-          <h3>Bridging iDRG Kemenkes</h3>
-          <p>
-            Pengembangan sistem bridging antara SIMRS dan sistem iDRG Kementerian
-            Kesehatan untuk pengiriman data klaim layanan kesehatan. Sistem ini
-            mengambil data pelayanan pasien dari SIMRS, memproses data diagnosis
-            dan tindakan, kemudian mengirimkan data klaim ke sistem e-klaim iDRG
-            Kemenkes secara otomatis melalui API. Aplikasi dibangun menggunakan
-            Laravel dan JavaScript untuk memastikan proses klaim lebih cepat,
-            akurat, dan terintegrasi.
-          </p>
-
-          <div class="project-tags">
-            <span class="tag">Laravel</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">REST API</span>
-            <span class="tag">MySQL</span>
-          </div>
-        </div>
-      </div>
-      <div class="project-card" data-aos="fade-up" data-aos-delay="1100">
-        <div class="project-icon"><i class="fas fa-chart-line"></i></div>
-        <div class="project-info">
-          <h3>Sistem Perhitungan Jasa Remon</h3>
-          <p>
-            Website ini dikembangkan untuk membantu proses perhitungan jasa Remunerasi
-            (Remon) di rumah sakit. Sistem ini mengolah data pelayanan dan aktivitas
-            tenaga kesehatan untuk menghasilkan pembagian jasa secara otomatis,
-            transparan, dan lebih efisien dibandingkan perhitungan manual.
-          </p>
-
-          <div class="project-tags">
-            <span class="tag">Bootstrap</span>
-            <span class="tag">Laravel</span>
-            <span class="tag">Java Script</span>
-            <span class="tag">MySQL</span>
-          </div>
-        </div>
-      </div>
-      <div class="project-card" data-aos="fade-up" data-aos-delay="1200">
-        <div class="project-icon"><i class="fas fa-clipboard-check"></i></div>
-        <div class="project-info">
-          <h3>Sistem Penilaian E-Kinerja</h3>
-          <p>
-            Aplikasi E-Kinerja ini digunakan untuk memonitor dan menilai kinerja
-            pegawai rumah sakit berdasarkan aktivitas kerja, dan indikator
-            penilaian yang telah ditetapkan. Sistem ini membantu manajemen dalam
-            melakukan evaluasi kinerja secara digital dan terintegrasi.
-          </p>
-
-          <div class="project-tags">
-            <span class="tag">Bootstrap</span>
-            <span class="tag">Laravel</span>
-            <span class="tag">Java Script</span>
-            <span class="tag">MySQL</span>
-          </div>
-        </div>
-      </div>
-      <div class="project-card" data-aos="fade-up" data-aos-delay="1300">
-        <div class="project-icon"><i class="fas fa-mobile-screen-button"></i></div>
-        <div class="project-info">
-          <h3>RSAS MOBILE</h3>
-          <p>
-            RSAS MOBILE merupakan aplikasi Mobile yang dikembangkan untuk mendukung
-            digitalisasi layanan di RS Aloei Saboe. Aplikasi ini menyediakan berbagai
-            fitur seperti input kinerja pegawai, absensi menggunakan verifikasi
-            biometrik dan lokasi (GPS/Maps), jadwal dokter, berita rumah sakit,
-            informasi ketersediaan kamar, serta perhitungan jasa pelayanan. Sistem
-            ini terintegrasi dengan REST API sehingga data dapat diproses dan
-            dimonitor secara real-time.
-          </p>
-
-          <div class="project-tags">
-            <span class="tag">FLutter</span>
-            <span class="tag">Rest Api</span>
-            <span class="tag">Python</span>
-            <span class="tag">Google Maps API</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card" data-aos="fade-up" data-aos-delay="1400">
-        <div class="project-icon"><i class="fas fa-hospital-user"></i></div>
-        <div class="project-info">
-          <h3>Portal RSUD Aloei Saboe</h3>
-          <p>
-            Portal informasi publik dan admin panel RSUD Aloei Saboe Gorontalo yang dibangun menggunakan Laravel,
-            Inertia.js, Vue, dan Tailwind CSS. Sistem ini mencakup halaman publik seperti profil rumah sakit, layanan,
-            dokter, berita, pengumuman, kontak, survei kepuasan, kalkulator kesehatan, serta admin panel dengan RBAC,
-            CRUD konten, pengelolaan pesan pengunjung, survei, galeri, banner, dan log aktivitas.
-          </p>
-
-          <div class="project-tags">
-            <span class="tag">Laravel</span>
-            <span class="tag">Inertia.js</span>
-            <span class="tag">Vue</span>
-            <span class="tag">Tailwind CSS</span>
-            <span class="tag">MySQL</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card" data-aos="fade-up" data-aos-delay="1500">
-        <div class="project-icon"><i class="fas fa-cloud-arrow-up"></i></div>
-        <div class="project-info">
-          <h3>Cloud RSAS Storage API</h3>
-          <p>
-            API storage sederhana untuk upload, list, update, hapus, dan akses file statis melalui URL publik.
-            Aplikasi ini dibangun menggunakan Express dan Multer, dilengkapi proteksi endpoint dengan header
-            x-api-key, validasi format file, batas ukuran maksimal 5 MB, serta endpoint khusus untuk mengelola
-            file dokumen, gambar, arsip, dan file office.
-          </p>
-
-          <div class="project-tags">
-            <span class="tag">Express JS</span>
-            <span class="tag">Multer</span>
-            <span class="tag">REST API</span>
-            <span class="tag">API Key</span>
-            <span class="tag">Node.js</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card" data-aos="fade-up">
-        <div class="project-icon"><i class="fas fa-hospital-alt"></i></div>
-        <div class="project-info">
-          <h3>SIRAPI (SIMRS Web Terintegrasi)</h3>
-          <p>Sistem Informasi Rumah Sakit Pelayanan Terintegrasi yang dibangun untuk
-            memodernisasi dan memigrasi SIMRS Khanza ke arsitektur web modern dengan performa tinggi.
-            Menggunakan arsitektur multi-database yang aman, sistem ini mengintegrasikan modul pelayanan
-            pasien, bridging BPJS V-Claim, sistem E-Klaim Kemenkes, serta notifikasi WhatsApp Gateway otomatis.</p>
-          <div class="project-tags">
-            <span class="tag">Golang</span>
-            <span class="tag">Gin</span>
-            <span class="tag">Vue 3</span>
-            <span class="tag">Tailwind CSS</span>
-            <span class="tag">PrimeVue</span>
-            <span class="tag">BPJS VClaim</span>
-            <span class="tag">E-Klaim</span>
-            <span class="tag">MySQL</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- <div style="text-align: center; margin-top: 3rem;" data-aos="fade-up">
-        <a href="https://github.com/faisaldjukiro" target="_blank" rel="noopener noreferrer"
-          class="btn btn-primary"><i class="fab fa-github"></i> View All Projects</a>
-      </div> -->
-    </div>
+    <p class="section-lead" data-aos="fade-right">Beberapa project yang pernah saya kerjakan, dari sistem informasi
+      showroom dan rumah sakit hingga aplikasi mobile.</p>
+    <!-- Kartu proyek diisi dari js/projects-data.js. -->
+    <div class="portfolio-grid"></div>
   </section>
 
   <section>
@@ -1022,11 +740,43 @@
       <a href="https://github.com/faisaldjukiro" class="social-link" target="_blank" rel="noopener noreferrer"><i
           class="fab fa-github"></i></a>
     </div>
-    <p class="copyright">© 2025 Faisal Djukiro. All rights reserved.</p>
+    <p class="copyright">© 2023 Faisal Djukiro. All rights reserved.</p>
   </footer>
+
+  <dialog id="profile-dialog" class="profile-dialog" aria-label="Foto Faisal Djukiro">
+    <button id="close-profile-photo" class="profile-dialog-close" type="button" aria-label="Tutup foto">
+      <i class="fas fa-xmark" aria-hidden="true"></i>
+    </button>
+    <img src="asset/person.jpeg" alt="Foto Faisal Djukiro">
+    <p>Faisal Djukiro <span>Junior Fullstack Developer</span></p>
+  </dialog>
+
+  <dialog id="cv-dialog" class="cv-dialog" aria-labelledby="cv-dialog-title">
+    <div class="cv-dialog-header">
+      <div>
+        <span class="cv-dialog-eyebrow">PRATINJAU DOKUMEN</span>
+        <h2 id="cv-dialog-title">Curriculum Vitae</h2>
+      </div>
+      <div class="cv-dialog-actions">
+        <a href="asset/cv.pdf" download="CV-Faisal-Djukiro.pdf" class="btn btn-primary">
+          <i class="fas fa-download" aria-hidden="true"></i> Unduh CV
+        </a>
+        <button id="close-cv" type="button" class="cv-dialog-close" aria-label="Tutup pratinjau CV">
+          <i class="fas fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+    <div class="cv-dialog-frame">
+      <iframe id="cv-frame" title="Pratinjau CV Faisal Djukiro" data-src="asset/cv.pdf#view=FitH"></iframe>
+    </div>
+    <p class="cv-dialog-note">Jika PDF tidak tampil di perangkat Anda, <a href="asset/cv.pdf">buka berkas CV</a>.</p>
+  </dialog>
 
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/projects-data.js"></script>
+  <script src="js/project-images.js"></script>
   <script src="js/script.js"></script>
 </body>
 
