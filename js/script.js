@@ -180,6 +180,24 @@ function groupProjectImagePaths(paths) {
   return grouped;
 }
 
+async function getLocalProjectImages(slug) {
+  try {
+    const folderUrl = new URL(`asset/projects/${slug}/`, window.location.href);
+    const response = await fetch(folderUrl, { cache: "no-store" });
+    if (!response.ok || !response.headers.get("content-type")?.includes("text/html")) return [];
+
+    const listing = new DOMParser().parseFromString(await response.text(), "text/html");
+    return [...listing.querySelectorAll("a[href]")].map((link) => {
+      const fileUrl = new URL(link.getAttribute("href"), folderUrl);
+      const name = fileUrl.pathname.slice(folderUrl.pathname.length);
+      return fileUrl.origin === folderUrl.origin && fileUrl.pathname.startsWith(folderUrl.pathname)
+        && name && !name.includes("/") ? decodeURIComponent(name) : null;
+    }).filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
 async function loadProjectCardCovers() {
   if (window.location.protocol === "file:") return;
 
@@ -192,6 +210,12 @@ async function loadProjectCardCovers() {
     }
   } catch {
     // Server lokal biasa tidak memproses daftar gambar dari GitHub Pages.
+  }
+
+  if (!imagesByProject && ["localhost", "127.0.0.1"].includes(window.location.hostname)) {
+    const entries = await Promise.all(window.portfolioProjects.map(async (project) =>
+      [project.slug, await getLocalProjectImages(project.slug)]));
+    imagesByProject = Object.fromEntries(entries);
   }
 
   if (!imagesByProject && !["localhost", "127.0.0.1"].includes(window.location.hostname)) {

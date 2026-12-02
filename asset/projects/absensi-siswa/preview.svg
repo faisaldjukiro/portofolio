@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Ilustrasi Absensi Siswa</title>
+  <desc id="desc">Dashboard absensi sekolah dengan kartu QR, ringkasan kehadiran, dan daftar siswa</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0d1b30"/><stop offset="1" stop-color="#102c39"/></linearGradient>
+    <linearGradient id="accent" x2="1" y2="1"><stop stop-color="#4a90e2"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="614" cy="18" r="142" fill="#2dd4bf" opacity=".08"/>
+  <circle cx="26" cy="348" r="120" fill="#4a90e2" opacity=".09"/>
+  <rect x="30" y="27" width="580" height="306" rx="16" fill="#17283e" stroke="#3b5970"/>
+  <path d="M46 27h548a16 16 0 0 1 16 16v25H30V43a16 16 0 0 1 16-16z" fill="#20364d"/>
+  <circle cx="51" cy="48" r="4" fill="#f47b7b"/><circle cx="66" cy="48" r="4" fill="#f3c771"/><circle cx="81" cy="48" r="4" fill="#6bd6a1"/>
+  <text x="101" y="53" fill="#e9f5ff" font-family="Arial,sans-serif" font-size="14" font-weight="700">Absensi Siswa</text>
+  <rect x="30" y="68" width="133" height="265" fill="#112238"/>
+  <rect x="45" y="88" width="103" height="28" rx="7" fill="#2dd4bf" opacity=".2"/>
+  <rect x="56" y="97" width="12" height="11" rx="2" fill="#2dd4bf"/><text x="77" y="106" fill="#dffaf6" font-family="Arial,sans-serif" font-size="10" font-weight="700">Dashboard</text>
+  <rect x="55" y="139" width="80" height="6" rx="3" fill="#607d96"/><rect x="55" y="163" width="65" height="6" rx="3" fill="#607d96"/>
+  <rect x="55" y="187" width="78" height="6" rx="3" fill="#607d96"/><rect x="55" y="211" width="58" height="6" rx="3" fill="#607d96"/>
+  <rect x="55" y="235" width="73" height="6" rx="3" fill="#607d96"/>
+  <text x="185" y="101" fill="#eff8ff" font-family="Arial,sans-serif" font-size="20" font-weight="700">Ringkasan Kehadiran</text>
+  <text x="185" y="119" fill="#92abc0" font-family="Arial,sans-serif" font-size="10">Pantau absensi siswa hari ini</text>
+  <rect x="184" y="137" width="118" height="67" rx="10" fill="#243c53" stroke="#3f6073"/>
+  <text x="199" y="160" fill="#9fc2d4" font-family="Arial,sans-serif" font-size="10">Hadir</text>
+  <text x="199" y="187" fill="#5ee4c5" font-family="Arial,sans-serif" font-size="23" font-weight="700">128</text>
+  <rect x="313" y="137" width="118" height="67" rx="10" fill="#243c53" stroke="#3f6073"/>
+  <text x="328" y="160" fill="#9fc2d4" font-family="Arial,sans-serif" font-size="10">Izin / Sakit</text>
+  <text x="328" y="187" fill="#ffd378" font-family="Arial,sans-serif" font-size="23" font-weight="700">12</text>
+  <rect x="443" y="137" width="145" height="165" rx="11" fill="#203c4f" stroke="#4e7890"/>
+  <text x="459" y="159" fill="#dff8f4" font-family="Arial,sans-serif" font-size="10" font-weight="700">SCAN KARTU SISWA</text>
+  <rect x="470" y="170" width="90" height="90" rx="6" fill="#eaf8f6"/>
+  <path d="M480 180h22v22h-22zM484 184v14h14v-14zM528 180h22v22h-22zM532 184v14h14v-14zM480 228h22v22h-22zM484 232v14h14v-14zM510 210h7v7h-7zM522 208h6v13h-6zM535 213h15v7h-15zM508 228h11v6h-11zM523 231h7v18h-7zM537 229h13v8h-13zM539 243h10v7h-10zM508 241h10v9h-10z" fill="#18364a"/>
+  <text x="460" y="282" fill="#9fbcca" font-family="Arial,sans-serif" font-size="9">Pindai QR untuk absensi</text>
+  <rect x="184" y="217" width="247" height="85" rx="10" fill="#203449" stroke="#3e5d73"/>
+  <text x="199" y="236" fill="#d6eaf4" font-family="Arial,sans-serif" font-size="10" font-weight="700">Aktivitas terbaru</text>
+  <circle cx="205" cy="254" r="5" fill="#2dd4bf"/><rect x="219" y="251" width="116" height="6" rx="3" fill="#89a9bd"/><rect x="357" y="251" width="56" height="6" rx="3" fill="#5ee4c5" opacity=".8"/>
+  <circle cx="205" cy="278" r="5" fill="#4a90e2"/><rect x="219" y="275" width="96" height="6" rx="3" fill="#89a9bd"/><rect x="357" y="275" width="56" height="6" rx="3" fill="#82b6ec" opacity=".8"/>
+</svg>

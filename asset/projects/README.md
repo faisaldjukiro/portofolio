@@ -32,3 +32,4 @@ Judul, deskripsi, teknologi, dan urutan kartu proyek dikelola di `js/projects-da
 | SIRAPI | `sirapi/` |
 | FDC Gateway | `fdc-gateway/` |
 | Showroom Mobil | `showroom-mobil/` |
+| Absensi Siswa | `absensi-siswa/` |
