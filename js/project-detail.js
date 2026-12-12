@@ -1,4 +1,7 @@
 const detailTitle = document.getElementById("project-detail-title");
+const detailCategories = document.getElementById("project-detail-categories");
+const detailPosition = document.getElementById("project-detail-position");
+const detailTotal = document.getElementById("project-detail-total");
 const detailBackLink = document.querySelector(".project-detail-nav-back");
 const detailPage = document.querySelector(".project-detail-page");
 const detailDescription = document.getElementById("project-detail-description");
@@ -7,6 +10,8 @@ const detailLinks = document.getElementById("project-detail-links");
 const detailContent = document.getElementById("project-detail-content");
 const detailStatus = document.getElementById("project-detail-status");
 const galleryStatus = document.getElementById("project-gallery-status");
+const galleryTotal = document.getElementById("project-gallery-total");
+const thumbnailStrip = document.getElementById("project-thumbnails");
 const carousel = document.getElementById("project-carousel");
 const carouselImage = document.getElementById("project-image");
 const carouselCaption = document.getElementById("project-image-caption");
@@ -28,6 +33,10 @@ let slideIndex = 0;
 let activeProject = null;
 
 function showGalleryMessage(message) {
+  slides = [];
+  thumbnailStrip.replaceChildren();
+  thumbnailStrip.hidden = true;
+  galleryTotal.textContent = "Belum ada gambar";
   carousel.hidden = true;
   detailPage.classList.remove("project-detail-page-portrait");
   carousel.classList.remove("project-carousel-portrait");
@@ -47,7 +56,34 @@ function showIllustration() {
     illustration: true,
   }];
   slideIndex = 0;
+  renderThumbnails();
   renderSlide();
+}
+
+function renderThumbnails() {
+  thumbnailStrip.replaceChildren();
+  thumbnailStrip.hidden = slides.length < 2;
+  galleryTotal.textContent = slides[0]?.illustration ? "Ilustrasi proyek" : `${slides.length} screenshot`;
+  if (thumbnailStrip.hidden) return;
+
+  slides.forEach((slide, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "project-thumbnail";
+    button.setAttribute("aria-label", `Tampilkan screenshot ${index + 1}`);
+    button.setAttribute("aria-current", String(index === slideIndex));
+
+    const image = document.createElement("img");
+    image.src = slide.src;
+    image.alt = "";
+    image.loading = "lazy";
+    button.append(image);
+    button.addEventListener("click", () => {
+      slideIndex = index;
+      renderSlide();
+    });
+    thumbnailStrip.append(button);
+  });
 }
 
 function renderSlide() {
@@ -68,6 +104,9 @@ function renderSlide() {
   carouselCaption.textContent = caption;
   carouselCount.textContent = hasMultiple ? `${slideIndex + 1} / ${slides.length}` : "";
   lightboxCount.textContent = hasMultiple ? `${slideIndex + 1} / ${slides.length}` : caption;
+  [...thumbnailStrip.children].forEach((button, index) => {
+    button.setAttribute("aria-current", String(index === slideIndex));
+  });
   carouselImage.alt = alt;
   lightboxImage.alt = alt;
   carouselImage.onload = () => {
@@ -84,6 +123,7 @@ function renderSlide() {
       return showIllustration();
     }
     slideIndex %= slides.length;
+    renderThumbnails();
     renderSlide();
   };
   carouselImage.src = slide.src;
@@ -109,6 +149,7 @@ function showScreenshots(project, names) {
     illustration: false,
   }));
   slideIndex = 0;
+  renderThumbnails();
   renderSlide();
 }
 
@@ -248,6 +289,14 @@ async function loadProjectDetail() {
 
   detailBackLink.href = `index.html#project-${project.slug}`;
   detailTitle.textContent = project.title;
+  detailPosition.textContent = String(window.portfolioProjects.indexOf(project) + 1).padStart(2, "0");
+  detailTotal.textContent = `/ ${String(window.portfolioProjects.length).padStart(2, "0")}`;
+  const categoryLabels = { web: "Web", mobile: "Mobile", backend: "Backend & API" };
+  project.categories?.forEach((category) => {
+    const item = document.createElement("span");
+    item.textContent = categoryLabels[category] || category;
+    detailCategories.append(item);
+  });
   detailDescription.textContent = project.description;
   document.title = `${project.title} - Faisal Djukiro`;
   document.querySelector('meta[name="description"]').content = project.description.slice(0, 160);

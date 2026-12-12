@@ -39,15 +39,30 @@
   </nav>
 
   <main class="project-detail-page">
-    <div class="project-detail-heading">
-      <span>DETAIL PROJECT</span>
-      <h1 id="project-detail-title">Project</h1>
-    </div>
+    <header class="project-detail-hero">
+      <div class="project-detail-heading">
+        <span class="project-detail-eyebrow"><span aria-hidden="true"></span> PORTOFOLIO / DETAIL PROYEK</span>
+        <h1 id="project-detail-title">Project</h1>
+        <div id="project-detail-categories" class="project-detail-categories" aria-label="Kategori proyek"></div>
+      </div>
+      <div class="project-detail-position" aria-hidden="true">
+        <span>PROYEK</span>
+        <strong id="project-detail-position">01</strong>
+        <small id="project-detail-total">/ 01</small>
+      </div>
+    </header>
 
     <p id="project-detail-status" class="project-detail-status">Memuat detail proyek...</p>
 
     <div id="project-detail-content" class="project-detail-layout" hidden>
-      <div id="project-detail-gallery" class="project-detail-gallery" aria-label="Galeri gambar proyek">
+      <section id="project-detail-gallery" class="project-detail-gallery" aria-label="Galeri gambar proyek">
+        <div class="project-gallery-heading">
+          <div>
+            <span>GALERI PROYEK</span>
+            <h2>Tampilan proyek</h2>
+          </div>
+          <span id="project-gallery-total" class="project-gallery-total">Memuat gambar</span>
+        </div>
         <p id="project-gallery-status" class="project-detail-gallery-status">Memuat gambar proyek...</p>
         <div id="project-carousel" class="project-carousel" hidden>
           <div class="project-carousel-stage">
@@ -63,14 +78,21 @@
             <span id="project-image-count" aria-live="polite"></span>
           </div>
         </div>
-      </div>
-      <div class="project-detail-copy">
-        <h2>Tentang Proyek</h2>
-        <p id="project-detail-description"></p>
+        <div id="project-thumbnails" class="project-thumbnails" role="group" aria-label="Pilih gambar proyek" hidden></div>
+      </section>
+      <aside class="project-detail-copy">
+        <div class="project-detail-copy-section">
+          <span class="project-detail-section-label">01 / RINGKASAN</span>
+          <h2>Tentang Proyek</h2>
+          <p id="project-detail-description"></p>
+        </div>
         <div id="project-detail-links" class="project-detail-links" aria-label="Tautan proyek" hidden></div>
-        <h2>Teknologi</h2>
-        <div id="project-detail-tags" class="project-tags"></div>
-      </div>
+        <div class="project-detail-copy-section">
+          <span class="project-detail-section-label">02 / TEKNOLOGI</span>
+          <h2>Teknologi yang digunakan</h2>
+          <div id="project-detail-tags" class="project-tags"></div>
+        </div>
+      </aside>
     </div>
   </main>
 
