@@ -1,4 +1,5 @@
 const detailTitle = document.getElementById("project-detail-title");
+const detailBackLink = document.querySelector(".project-detail-nav-back");
 const detailPage = document.querySelector(".project-detail-page");
 const detailDescription = document.getElementById("project-detail-description");
 const detailTags = document.getElementById("project-detail-tags");
@@ -245,6 +246,7 @@ async function loadProjectDetail() {
     return;
   }
 
+  detailBackLink.href = `index.html#project-${project.slug}`;
   detailTitle.textContent = project.title;
   detailDescription.textContent = project.description;
   document.title = `${project.title} - Faisal Djukiro`;

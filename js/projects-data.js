@@ -1,9 +1,11 @@
 // Sumber data untuk kartu portofolio dan halaman detail.
 // githubUrl dan projectUrl bersifat opsional; tombol detail hanya tampil jika URL diisi.
+// categories digunakan untuk filter di halaman utama: web, mobile, backend.
 window.portfolioProjects = [
   {
     slug: "portal-berita",
     title: "Portal Berita",
+    categories: ["web"],
     description:
       "Proyek pengembangan portal berita yang saya kerjakan secara end-to-end, mulai dari perancangan UI/UX hingga implementasi frontend dan backend. Aplikasi dirancang dengan tampilan yang responsif, mudah digunakan, dan mendukung pengelolaan konten berita secara efisien.",
     icon: "fas fa-newspaper",
@@ -15,6 +17,7 @@ window.portfolioProjects = [
   {
     slug: "sistem-informasi-wisata",
     title: "Sistem Informasi Wisata",
+    categories: ["web", "mobile"],
     description:
       "Saya mengembangkan sistem informasi pariwisata yang terdiri dari platform web dan aplikasi mobile. Website dirancang untuk menampilkan informasi destinasi, aktivitas, dan layanan wisata secara visual dan informatif. Sementara itu, aplikasi mobile berbasis Java memungkinkan pengguna melihat lokasi wisata secara langsung melalui integrasi peta. Fokus utama ada pada desain responsif, navigasi intuitif, dan pengalaman pengguna yang modern.",
     icon: "fas fa-map-location-dot",
@@ -25,6 +28,7 @@ window.portfolioProjects = [
   {
     slug: "klinik-bpk",
     title: "KLINIK BPK",
+    categories: ["web"],
     description:
       "Sistem informasi klinik yang saya kembangkan mencakup manajemen penjualan obat, pengelolaan stok, serta pencatatan pagu masuk dan keluar secara terstruktur. Aplikasi ini dirancang untuk memudahkan operasional harian klinik dengan tampilan yang modern, user-friendly, dan terintegrasi penuh antara frontend dan backend.",
     icon: "fas fa-clinic-medical",
@@ -35,6 +39,7 @@ window.portfolioProjects = [
   {
     slug: "arsip-digital",
     title: "Arsip Digital",
+    categories: ["web"],
     description:
       "Sistem arsip digital yang dikembangkan untuk mendukung pengelolaan dokumen di lingkungan kantor Badan Pemeriksa Keuangan(BPK). Setiap berkas fisik dilengkapi barcode unik yang dapat dipindai untuk memudahkan pelacakan dan pencarian arsip secara cepat dan akurat. Aplikasi ini mendukung login multi-user dengan hak akses berbeda untuk administrator, staf, dan pimpinan, serta dilengkapi antarmuka yang modern dan mudah digunakan.",
     icon: "fas fa-box-archive",
@@ -45,6 +50,7 @@ window.portfolioProjects = [
   {
     slug: "pelacakan-rute-bus-brt",
     title: "Pelacakan Rute Bus BRT",
+    categories: ["mobile"],
     description:
       "Aplikasi Android untuk pelacakan rute Bus BRT secara real-time menggunakan integrasi Google Maps dan Firebase. Aplikasi ini memungkinkan pengguna mengetahui posisi bus saat ini dan memberikan estimasi waktu kedatangan di halte berikutnya. Sistem ini dirancang untuk meningkatkan kenyamanan dan efisiensi penumpang dalam menggunakan layanan transportasi umum.",
     icon: "fas fa-bus",
@@ -55,6 +61,7 @@ window.portfolioProjects = [
   {
     slug: "deteksi-kerusakan-mesin-cuci",
     title: "Sistem Deteksi Kerusakan Mesin Cuci",
+    categories: ["web"],
     description:
       "Aplikasi yang dikembangkan untuk mendeteksi kerusakan pada mesin cuci secara otomatis menggunakan metode Forward Scanning. Sistem ini menganalisis gejala atau input dari pengguna untuk mengidentifikasi kemungkinan jenis kerusakan, membantu teknisi atau pengguna dalam melakukan diagnosis awal secara cepat dan akurat.",
     icon: "fas fa-screwdriver-wrench",
@@ -71,6 +78,7 @@ window.portfolioProjects = [
   {
     slug: "pemesanan-kue-tart",
     title: "Pemesanan Kue Tart",
+    categories: ["web", "mobile"],
     description:
       "Aplikasi pemesanan kue tart berbasis web dan mobile yang memungkinkan pelanggan untuk memilih desain, ukuran, dan tanggal pengambilan kue secara fleksibel. Sistem ini dilengkapi dengan fitur katalog produk, pemesanan online, notifikasi status pesanan, serta dashboard admin untuk mengelola pesanan secara efisien.",
     icon: "fas fa-cake-candles",
@@ -81,6 +89,7 @@ window.portfolioProjects = [
   {
     slug: "call-antrian",
     title: "Call Antrian",
+    categories: ["web", "backend"],
     description:
       "Sistem pemanggilan antrian berbasis web yang saya kembangkan untuk mendukung proses pelayanan pasien di rumah sakit atau klinik. Aplikasi ini menggunakan WebSocket untuk pemanggilan nomor antrian secara real-time dan terhubung langsung dengan layar tampilan serta suara pemanggil. Sistem juga terintegrasi dengan database untuk memantau status antrian dan memudahkan petugas dalam mengelola antrean secara efisien.",
     icon: "fas fa-volume-high",
@@ -91,6 +100,7 @@ window.portfolioProjects = [
   {
     slug: "sistem-informasi-ambulance",
     title: "Sistem Informasi Ambulance",
+    categories: ["web"],
     description:
       "Sistem Informasi Ambulance ini dikembangkan untuk membantu pengelolaan layanan ambulance di rumah sakit secara digital. Sistem ini mencatat permintaan layanan ambulance, data pasien, tujuan perjalanan, serta menghitung jarak tempuh menggunakan peta (maps) untuk menentukan biaya layanan secara otomatis. Selain itu, sistem juga mendukung pencatatan pembayaran, riwayat perjalanan ambulance, serta laporan operasional sehingga proses administrasi menjadi lebih cepat, akurat, dan terintegrasi.",
     icon: "fas fa-truck-medical",
@@ -101,6 +111,7 @@ window.portfolioProjects = [
   {
     slug: "simrs-khanza",
     title: "SIMRS KHANZA",
+    categories: ["backend"],
     description:
       "Pengembangan dan upgrade pada Sistem Informasi Manajemen Rumah Sakit (SIMRS) berbasis open source KHANZA. Fokus pekerjaan saya meliputi penyesuaian modul sesuai kebutuhan rumah sakit, integrasi laporan menggunakan JasperReports, perbaikan bug, serta peningkatan performa sistem. Sistem ini digunakan untuk mengelola data pasien, rekam medis, pelayanan rawat inap/jalan, hingga laporan administratif.",
     icon: "fas fa-hospital",
@@ -111,6 +122,7 @@ window.portfolioProjects = [
   {
     slug: "jasa-pelayanan-rumah-sakit",
     title: "Jasa Pelayanan Rumah Sakit",
+    categories: ["web"],
     description:
       "Website ini dikembangkan untuk menghitung jasa medis di RS AloeI Saboe. Sistem ini membantu proses perhitungan pembagian jasa pelayanan medis bagi dokter dan tenaga kesehatan berdasarkan data pelayanan rumah sakit secara akurat dan efisien.",
     icon: "fas fa-calculator",
@@ -121,6 +133,7 @@ window.portfolioProjects = [
   {
     slug: "bridging-idrg-kemenkes",
     title: "Bridging iDRG Kemenkes",
+    categories: ["web", "backend"],
     description:
       "Pengembangan sistem bridging antara SIMRS dan sistem iDRG Kementerian Kesehatan untuk pengiriman data klaim layanan kesehatan. Sistem ini mengambil data pelayanan pasien dari SIMRS, memproses data diagnosis dan tindakan, kemudian mengirimkan data klaim ke sistem e-klaim iDRG Kemenkes secara otomatis melalui API. Aplikasi dibangun menggunakan Laravel dan JavaScript untuk memastikan proses klaim lebih cepat, akurat, dan terintegrasi.",
     icon: "fas fa-link",
@@ -131,6 +144,7 @@ window.portfolioProjects = [
   {
     slug: "perhitungan-jasa-remon",
     title: "Sistem Perhitungan Jasa Remon",
+    categories: ["web"],
     description:
       "Website ini dikembangkan untuk membantu proses perhitungan jasa Remunerasi (Remon) di rumah sakit. Sistem ini mengolah data pelayanan dan aktivitas tenaga kesehatan untuk menghasilkan pembagian jasa secara otomatis, transparan, dan lebih efisien dibandingkan perhitungan manual.",
     icon: "fas fa-chart-line",
@@ -141,6 +155,7 @@ window.portfolioProjects = [
   {
     slug: "penilaian-e-kinerja",
     title: "Sistem Penilaian E-Kinerja",
+    categories: ["web"],
     description:
       "Aplikasi E-Kinerja ini digunakan untuk memonitor dan menilai kinerja pegawai rumah sakit berdasarkan aktivitas kerja, dan indikator penilaian yang telah ditetapkan. Sistem ini membantu manajemen dalam melakukan evaluasi kinerja secara digital dan terintegrasi.",
     icon: "fas fa-clipboard-check",
@@ -152,6 +167,7 @@ window.portfolioProjects = [
   {
     slug: "rsas-mobile",
     title: "RSAS MOBILE",
+    categories: ["mobile"],
     description:
       "RSAS MOBILE merupakan aplikasi Mobile yang dikembangkan untuk mendukung digitalisasi layanan di RS Aloei Saboe. Aplikasi ini menyediakan berbagai fitur seperti input kinerja pegawai, absensi menggunakan verifikasi biometrik dan lokasi (GPS/Maps), jadwal dokter, berita rumah sakit, informasi ketersediaan kamar, serta perhitungan jasa pelayanan. Sistem ini terintegrasi dengan REST API sehingga data dapat diproses dan dimonitor secara real-time.",
     icon: "fas fa-mobile-screen-button",
@@ -162,6 +178,7 @@ window.portfolioProjects = [
   {
     slug: "portal-rsud-aloei-saboe",
     title: "Portal RSUD Aloei Saboe",
+    categories: ["web"],
     description:
       "Portal informasi publik dan admin panel RSUD Aloei Saboe Gorontalo yang dibangun menggunakan Laravel, Inertia.js, Vue, dan Tailwind CSS. Sistem ini mencakup halaman publik seperti profil rumah sakit, layanan, dokter, berita, pengumuman, kontak, survei kepuasan, kalkulator kesehatan, serta admin panel dengan RBAC, CRUD konten, pengelolaan pesan pengunjung, survei, galeri, banner, dan log aktivitas.",
     icon: "fas fa-hospital-user",
@@ -173,6 +190,7 @@ window.portfolioProjects = [
   {
     slug: "cloud-rsas-storage-api",
     title: "Cloud RSAS Storage API",
+    categories: ["backend"],
     description:
       "API storage sederhana untuk upload, list, update, hapus, dan akses file statis melalui URL publik. Aplikasi ini dibangun menggunakan Express dan Multer, dilengkapi proteksi endpoint dengan header x-api-key, validasi format file, batas ukuran maksimal 5 MB, serta endpoint khusus untuk mengelola file dokumen, gambar, arsip, dan file office.",
     icon: "fas fa-cloud-arrow-up",
@@ -183,6 +201,7 @@ window.portfolioProjects = [
   {
     slug: "sirapi",
     title: "SIRAPI (SIMRS Web Terintegrasi)",
+    categories: ["web", "backend"],
     description:
       "Sistem Informasi Rumah Sakit Pelayanan Terintegrasi yang dibangun untuk memodernisasi dan memigrasi SIMRS Khanza ke arsitektur web modern dengan performa tinggi. Menggunakan arsitektur multi-database yang aman, sistem ini mengintegrasikan modul pelayanan pasien, bridging BPJS V-Claim, sistem E-Klaim Kemenkes, serta notifikasi WhatsApp Gateway otomatis.",
     icon: "fas fa-hospital-alt",
@@ -203,6 +222,7 @@ window.portfolioProjects = [
   {
     slug: "fdc-gateway",
     title: "FDC Gateway",
+    categories: ["web", "backend"],
     description:
       "Dashboard dan API untuk menghubungkan beberapa perangkat WhatsApp melalui kode QR dan mengirim pesan dari aplikasi lain. Pesan diproses melalui antrean, sementara status pengiriman, riwayat pesan, dan aktivitas perangkat dapat dipantau melalui dashboard.",
     icon: "fab fa-whatsapp",
@@ -222,6 +242,7 @@ window.portfolioProjects = [
   {
     slug: "showroom-mobil",
     title: "Showroom Mobil",
+    categories: ["web"],
     description:
       "Aplikasi pengelolaan showroom mobil yang mencakup stok kendaraan, prospek dan tindak lanjut Marketing, booking, SPK, pembayaran, kwitansi, hingga serah terima kendaraan. Sistem ini juga menyediakan dashboard dan hak akses sesuai peran pengguna, katalog mobil publik, serta notifikasi WhatsApp otomatis melalui integrasi FDC Gateway.",
     icon: "fas fa-car-side",
@@ -240,6 +261,7 @@ window.portfolioProjects = [
   {
     slug: "absensi-siswa",
     title: "Absensi Siswa",
+    categories: ["web"],
     description:
       "Aplikasi absensi sekolah berbasis web dengan pemindaian kartu QR untuk mencatat kehadiran masuk dan pulang siswa. Sistem menyediakan pengelolaan siswa, guru, kelas, jadwal dan hari libur, kartu pelajar, laporan kehadiran, hak akses sesuai peran, serta notifikasi WhatsApp kepada orang tua melalui FDC Gateway.",
     icon: "fas fa-user-check",
@@ -248,7 +270,6 @@ window.portfolioProjects = [
       "Prisma",
       "MySQL",
       "Tailwind CSS",
-      "Auth.js",
       "QR Code",
       "WhatsApp Gateway",
     ],
@@ -259,6 +280,7 @@ window.portfolioProjects = [
   {
     slug: "template-admin",
     title: "FDTemplate - Template Admin",
+    categories: ["web"],
     description:
       "Kumpulan template dashboard admin dalam tiga versi mandiri: React, Vue 3, dan Next.js. Setiap versi menyediakan dashboard, tabel interaktif dengan ekspor data, grafik, kalender, formulir, editor, dan tema terang atau gelap. Proyek ini menggunakan data demo yang disimpan di browser sehingga antarmuka dapat dicoba tanpa backend.",
     icon: "fas fa-table-columns",

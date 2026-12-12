@@ -242,6 +242,7 @@ if (portfolioGrid && Array.isArray(window.portfolioProjects)) {
   window.portfolioProjects.forEach((project, index) => {
     const card = document.createElement("article");
     card.className = "project-card";
+    card.id = `project-${project.slug}`;
     card.dataset.aos = "fade-up";
     if (project.aosDelay) card.dataset.aosDelay = project.aosDelay;
 
@@ -319,6 +320,245 @@ if (window.AOS) {
     once: true,
   });
 }
+
+const projectSearch = document.getElementById("project-search");
+const projectStack = document.getElementById("project-stack");
+const projectStackOptions = document.getElementById("project-stack-options");
+if (portfolioGrid && projectSearch && projectStack && projectStackOptions && Array.isArray(window.portfolioProjects)) {
+  const filterButtons = [...document.querySelectorAll(".project-filter")];
+  const projectResults = document.getElementById("project-results");
+  const projectEmpty = document.getElementById("project-empty");
+  const projectReset = document.getElementById("project-reset");
+  // Tampilkan teknologi inti saja; tag fitur dan integrasi tetap bisa dicari.
+  const stackLabels = {
+    bootstrap: "Bootstrap",
+    codeigniter: "CodeIgniter",
+    java: "Java",
+    javascript: "JavaScript",
+    xml: "XML",
+    flutter: "Flutter",
+    laravel: "Laravel",
+    vue: "Vue.js",
+    php: "PHP",
+    mysql: "MySQL",
+    firebase: "Firebase",
+    python: "Python",
+    golang: "Golang",
+    gin: "Gin",
+    "tailwind css": "Tailwind CSS",
+    "inertia.js": "Inertia.js",
+    "express js": "Express.js",
+    "node.js": "Node.js",
+    fastify: "Fastify",
+    react: "React",
+    "next.js": "Next.js",
+    typescript: "TypeScript",
+    prisma: "Prisma",
+    vite: "Vite",
+    primevue: "PrimeVue",
+  };
+  const stackKey = (tag) => {
+    const key = tag.trim().toLocaleLowerCase("id").replace(/\s+/g, " ");
+    if (key === "java script") return "javascript";
+    if (key === "php native") return "php";
+    if (key === "maps api") return "google maps api";
+    if (/^laravel(?: \d+)?$/.test(key)) return "laravel";
+    if (/^vue(?: \d+)?$/.test(key)) return "vue";
+    return key;
+  };
+  const stackChoices = new Map();
+  window.portfolioProjects.forEach((project) => {
+    project.tags.forEach((tag) => {
+      const key = stackKey(tag);
+      if (stackLabels[key] && !stackChoices.has(key)) stackChoices.set(key, stackLabels[key]);
+    });
+  });
+  const stackOptions = [
+    ["", "Semua stack"],
+    ...[...stackChoices].sort((a, b) => a[1].localeCompare(b[1], "id", { sensitivity: "base" })),
+  ];
+
+  const entries = window.portfolioProjects.map((project) => ({
+    project,
+    card: document.getElementById(`project-${project.slug}`),
+    stackKeys: project.tags.map(stackKey),
+    searchText: [project.title, project.description, ...project.tags].join(" ").toLocaleLowerCase("id"),
+  }));
+  let activeFilter = "all";
+  let selectedStack = "";
+  let visibleStackOptions = [];
+  let activeStackIndex = -1;
+
+  function setActiveStackOption(index) {
+    activeStackIndex = index;
+    [...projectStackOptions.querySelectorAll("[role='option']")].forEach((option, optionIndex) => {
+      option.classList.toggle("is-active", optionIndex === index);
+    });
+    const activeOption = projectStackOptions.querySelectorAll("[role='option']")[index];
+    if (activeOption) {
+      projectStack.setAttribute("aria-activedescendant", activeOption.id);
+      activeOption.scrollIntoView({ block: "nearest" });
+    } else {
+      projectStack.removeAttribute("aria-activedescendant");
+    }
+  }
+
+  function closeStackOptions() {
+    projectStackOptions.hidden = true;
+    projectStack.setAttribute("aria-expanded", "false");
+    projectStack.removeAttribute("aria-activedescendant");
+    projectStack.value = stackLabels[selectedStack] || "Semua stack";
+  }
+
+  function selectStack(key) {
+    selectedStack = key;
+    closeStackOptions();
+    updateProjectList();
+  }
+
+  function renderStackOptions(query = "") {
+    const term = query.trim().toLocaleLowerCase("id");
+    visibleStackOptions = stackOptions.filter(([, label]) => label.toLocaleLowerCase("id").includes(term));
+    if (term) {
+      const rank = (label) => {
+        const value = label.toLocaleLowerCase("id");
+        return value === term ? 0 : value.startsWith(term) ? 1 : 2;
+      };
+      visibleStackOptions.sort((a, b) => rank(a[1]) - rank(b[1]));
+    }
+    projectStackOptions.replaceChildren();
+
+    if (!visibleStackOptions.length) {
+      const empty = document.createElement("div");
+      empty.className = "project-stack-option-empty";
+      empty.textContent = "Stack tidak ditemukan";
+      projectStackOptions.append(empty);
+    }
+
+    visibleStackOptions.forEach(([key, label], index) => {
+      const option = document.createElement("button");
+      option.type = "button";
+      option.id = `project-stack-option-${index}`;
+      option.className = "project-stack-option";
+      option.setAttribute("role", "option");
+      option.setAttribute("aria-selected", String(key === selectedStack));
+      option.tabIndex = -1;
+      option.textContent = label;
+      option.addEventListener("mousedown", (event) => event.preventDefault());
+      option.addEventListener("click", () => selectStack(key));
+      projectStackOptions.append(option);
+    });
+
+    projectStackOptions.hidden = false;
+    projectStack.setAttribute("aria-expanded", "true");
+    const selectedIndex = visibleStackOptions.findIndex(([key]) => key === selectedStack);
+    setActiveStackOption(term ? (visibleStackOptions.length ? 0 : -1) : selectedIndex);
+  }
+
+  projectStack.addEventListener("focus", () => {
+    projectStack.value = "";
+    renderStackOptions();
+  });
+  projectStack.addEventListener("click", () => {
+    if (projectStackOptions.hidden) {
+      projectStack.value = "";
+      renderStackOptions();
+    }
+  });
+  projectStack.addEventListener("input", () => renderStackOptions(projectStack.value));
+  projectStack.addEventListener("keydown", (event) => {
+    if (projectStackOptions.hidden && event.key.length === 1 && !event.ctrlKey && !event.altKey && !event.metaKey) {
+      projectStack.value = "";
+      renderStackOptions();
+    }
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      if (projectStackOptions.hidden) {
+        projectStack.value = "";
+        renderStackOptions();
+      } else if (visibleStackOptions.length) {
+        const direction = event.key === "ArrowDown" ? 1 : -1;
+        setActiveStackOption((activeStackIndex + direction + visibleStackOptions.length) % visibleStackOptions.length);
+      }
+    } else if (event.key === "Enter" && !projectStackOptions.hidden) {
+      event.preventDefault();
+      if (activeStackIndex >= 0) selectStack(visibleStackOptions[activeStackIndex][0]);
+    } else if (event.key === "Escape" || event.key === "Tab") {
+      closeStackOptions();
+    }
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (!projectStack.parentElement.contains(event.target)) closeStackOptions();
+  });
+  document.addEventListener("focusin", (event) => {
+    if (!projectStack.parentElement.contains(event.target)) closeStackOptions();
+  });
+
+  function updateProjectList(refreshAnimation = true) {
+    const terms = projectSearch.value.trim().toLocaleLowerCase("id").split(/\s+/).filter(Boolean);
+    let visibleCount = 0;
+
+    entries.forEach(({ project, card, stackKeys, searchText }) => {
+      const matchesCategory = activeFilter === "all" || project.categories?.includes(activeFilter);
+      const matchesStack = !selectedStack || stackKeys.includes(selectedStack);
+      const matchesSearch = terms.every((term) => searchText.includes(term));
+      card.hidden = !(matchesCategory && matchesStack && matchesSearch);
+      if (!card.hidden) visibleCount++;
+    });
+
+    filterButtons.forEach((button) => {
+      const active = button.dataset.projectFilter === activeFilter;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    projectResults.textContent = `${visibleCount} dari ${entries.length} proyek ditampilkan`;
+    projectEmpty.hidden = visibleCount !== 0;
+
+    if (refreshAnimation && window.AOS?.refreshHard) {
+      requestAnimationFrame(() => AOS.refreshHard());
+    }
+  }
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      activeFilter = button.dataset.projectFilter;
+      updateProjectList();
+    });
+  });
+  projectSearch.addEventListener("input", () => updateProjectList());
+  projectReset.addEventListener("click", () => {
+    activeFilter = "all";
+    projectSearch.value = "";
+    selectedStack = "";
+    closeStackOptions();
+    updateProjectList();
+    projectSearch.focus();
+  });
+
+  updateProjectList(false);
+}
+
+let projectReturnTimer;
+function showProjectFromHash() {
+  const card = document.getElementById(window.location.hash.slice(1));
+  if (!card?.classList.contains("project-card")) return;
+
+  requestAnimationFrame(() => {
+    const navHeight = document.querySelector(".site-nav").getBoundingClientRect().height;
+    let cardTop = 0;
+    for (let element = card; element; element = element.offsetParent) {
+      cardTop += element.offsetTop;
+    }
+    const top = cardTop - navHeight - 20;
+    window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+    card.classList.add("project-card-returned");
+    clearTimeout(projectReturnTimer);
+    projectReturnTimer = setTimeout(() => card.classList.remove("project-card-returned"), 2200);
+  });
+}
+
+window.addEventListener("pageshow", showProjectFromHash);
+window.addEventListener("hashchange", showProjectFromHash);
 
 // Smooth scrolling with enough space for the fixed navbar.
 let scrollFrame = 0;

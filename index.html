@@ -46,6 +46,7 @@
       <div class="nav-links" id="main-navigation">
         <a href="#home" class="active" aria-current="location">Beranda</a>
         <a href="#about">Tentang</a>
+        <a href="#experience">Pengalaman</a>
         <a href="#skills">Keahlian</a>
         <a href="#portfolio">Project</a>
         <a href="#contact" class="nav-contact">Kontak <i class="fas fa-arrow-up-right-from-square"
@@ -147,10 +148,45 @@
     </div>
   </section>
 
+  <section id="experience">
+    <h2 data-aos="fade-right">Pengalaman & Pendidikan</h2>
+    <p class="section-lead" data-aos="fade-right">Perjalanan kerja dan pendidikan yang membentuk cara saya membangun
+      aplikasi.</p>
+
+    <div class="experience-grid">
+      <article class="experience-card" data-aos="fade-up">
+        <div class="experience-card-heading">
+          <span class="experience-icon"><i class="fas fa-briefcase" aria-hidden="true"></i></span>
+          <span class="experience-label">Pengalaman kerja</span>
+        </div>
+        <p class="experience-date">Januari 2021 – Oktober 2026</p>
+        <h3>Fullstack Developer</h3>
+        <p class="experience-place">RSUD Prof. Dr. dr. Aloei Saboe, Gorontalo</p>
+        <ul class="experience-highlights">
+          <li>Memelihara dan mengembangkan SIMRS untuk mendukung layanan serta operasional rumah sakit.</li>
+          <li>Membangun aplikasi web dan mobile, termasuk SIRAPI dan RSAS Mobile.</li>
+          <li>Mengintegrasikan sistem rumah sakit dengan layanan BPJS dan Kementerian Kesehatan.</li>
+          <li>Melakukan instalasi, konfigurasi, dan pemeliharaan server serta jaringan di lingkungan rumah sakit.</li>
+        </ul>
+      </article>
+
+      <article class="experience-card experience-card-education" data-aos="fade-up" data-aos-delay="100">
+        <div class="experience-card-heading">
+          <span class="experience-icon"><i class="fas fa-graduation-cap" aria-hidden="true"></i></span>
+          <span class="experience-label">Pendidikan</span>
+        </div>
+        <p class="experience-date">Lulus 2020</p>
+        <h3>Politeknik Gorontalo</h3>
+        <p class="experience-place">D3 Teknik Informatika</p>
+        <p class="experience-education-note">Ahli Madya Komputer (A.Md.Kom)</p>
+      </article>
+    </div>
+  </section>
+
   <section id="skills">
     <h2 data-aos="fade-right">Keahlian</h2>
-    <p class="section-lead" data-aos="fade-right">Teknologi yang saya gunakan dan pelajari untuk membangun aplikasi web
-      dan mobile.</p>
+    <p class="section-lead" data-aos="fade-right">Teknologi dan kemampuan yang saya gunakan untuk membangun aplikasi
+      web, mobile, serta mendukung server dan jaringan.</p>
 
     <div class="skill-focus-grid" role="group" aria-label="Fokus keahlian">
       <div class="skill-focus-card">
@@ -165,7 +201,8 @@
         <span class="skill-focus-number">02 / SISTEM</span>
         <h3>Backend & data</h3>
         <p>Menghubungkan fitur aplikasi dengan API dan database agar alur kerja berjalan dengan baik.</p>
-        <div class="skill-focus-tags"><span>PHP</span><span>Laravel</span><span>MySQL</span></div>
+        <div class="skill-focus-tags"><span>PHP</span><span>Laravel</span><span>Express
+            Js</span><span>Golang</span><span>MySQL</span></div>
       </div>
       <div class="skill-focus-card">
         <span class="skill-focus-icon"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i></span>
@@ -173,6 +210,13 @@
         <h3>Aplikasi dalam genggaman</h3>
         <p>Mengembangkan pengalaman mobile yang praktis dan terhubung dengan layanan aplikasi.</p>
         <div class="skill-focus-tags"><span>Flutter</span><span>Android Studio</span><span>REST API</span></div>
+      </div>
+      <div class="skill-focus-card">
+        <span class="skill-focus-icon"><i class="fas fa-network-wired" aria-hidden="true"></i></span>
+        <span class="skill-focus-number">04 / INFRASTRUKTUR</span>
+        <h3>Server & jaringan</h3>
+        <p>Instalasi, konfigurasi, dan pemeliharaan server serta jaringan agar layanan tetap berjalan dengan baik.</p>
+        <div class="skill-focus-tags"><span>Instalasi</span><span>Pemeliharaan</span><span>Jaringan</span></div>
       </div>
     </div>
 
@@ -645,8 +689,39 @@
     <h2 data-aos="fade-right">Project</h2>
     <p class="section-lead" data-aos="fade-right">Beberapa project yang pernah saya kerjakan, dari sistem informasi
       showroom dan rumah sakit hingga aplikasi mobile.</p>
+    <div class="project-tools">
+      <div class="project-filters" role="group" aria-label="Filter kategori proyek">
+        <button type="button" class="project-filter is-active" data-project-filter="all" aria-pressed="true">Semua</button>
+        <button type="button" class="project-filter" data-project-filter="web" aria-pressed="false">Web</button>
+        <button type="button" class="project-filter" data-project-filter="mobile" aria-pressed="false">Mobile</button>
+        <button type="button" class="project-filter" data-project-filter="backend" aria-pressed="false">Backend & API</button>
+      </div>
+      <div class="project-controls">
+        <label class="project-search">
+          <span class="project-control-label">Cari proyek</span>
+          <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="project-search" type="search" placeholder="Cari proyek atau teknologi..." autocomplete="off">
+        </label>
+        <div class="project-stack">
+          <label class="project-control-label" for="project-stack">Filter stack teknologi</label>
+          <i class="fas fa-layer-group" aria-hidden="true"></i>
+          <input id="project-stack" type="text" role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+            aria-expanded="false" aria-controls="project-stack-options" value="Semua stack" autocomplete="off">
+          <i class="fas fa-chevron-down project-stack-chevron" aria-hidden="true"></i>
+          <div id="project-stack-options" class="project-stack-options" role="listbox"
+            aria-label="Pilihan stack teknologi" hidden></div>
+        </div>
+      </div>
+    </div>
+    <p id="project-results" class="project-results" role="status" aria-live="polite"></p>
     <!-- Kartu proyek diisi dari js/projects-data.js. -->
     <div class="portfolio-grid"></div>
+    <div id="project-empty" class="project-empty" hidden>
+      <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+      <h3>Proyek tidak ditemukan</h3>
+      <p>Coba kata kunci atau filter lain.</p>
+      <button id="project-reset" type="button">Tampilkan semua proyek</button>
+    </div>
   </section>
 
   <section>
@@ -743,6 +818,24 @@
     <p class="copyright">© 2023 Faisal Djukiro. All rights reserved.</p>
   </footer>
 
+  <div class="floating-actions" aria-label="Akses cepat">
+    <a class="floating-action floating-action-up" href="#home" aria-label="Kembali ke atas" title="Kembali ke atas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5m-7 7 7-7 7 7" />
+      </svg>
+    </a>
+    <a class="floating-action floating-action-whatsapp" href="https://wa.me/6282296715197" target="_blank"
+      rel="noopener noreferrer" aria-label="Chat WhatsApp 082296715197" title="Chat WhatsApp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.3 11.8a8.3 8.3 0 0 1-12.2 7.3L3.5 20.5l1.4-4.6a8.3 8.3 0 1 1 15.4-4.1Z" />
+        <path
+          d="M8.5 8.2c-.3-.4-.7-.4-1 0-.5.6-.8 1.2-.6 1.9.6 2.6 3.6 5.5 6.1 6.1.7.2 1.3-.1 1.9-.6.4-.3.4-.7 0-1l-1.5-1c-.3-.2-.6-.2-.9.1l-.5.5a7.6 7.6 0 0 1-2.7-2.7l.5-.5c.3-.3.3-.6.1-.9l-1.4-1.9Z" />
+      </svg>
+    </a>
+  </div>
+
   <dialog id="profile-dialog" class="profile-dialog" aria-label="Foto Faisal Djukiro">
     <button id="close-profile-photo" class="profile-dialog-close" type="button" aria-label="Tutup foto">
       <i class="fas fa-xmark" aria-hidden="true"></i>
@@ -778,6 +871,7 @@
   <script src="js/projects-data.js"></script>
   <script src="js/project-images.js"></script>
   <script src="js/script.js"></script>
+  <script src="js/floating-actions.js"></script>
 </body>
 
 </html>
