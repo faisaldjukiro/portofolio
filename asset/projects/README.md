@@ -8,7 +8,7 @@ Saat website online, GitHub Pages membentuk `project-images.json` dari isi folde
 
 Pada halaman detail, gunakan tombol panah untuk berpindah gambar. Klik gambar untuk memperbesarnya, lalu gunakan tombol panah atau tombol arah pada keyboard. Tombol `Esc` menutup tampilan besar.
 
-Judul, deskripsi, teknologi, dan urutan kartu proyek dikelola di `js/projects-data.js`. Halaman utama dan halaman detail membaca file yang sama.
+Judul, deskripsi, teknologi, dan urutan kartu proyek dikelola di `js/projects-data.js`. Halaman utama dan halaman detail membaca file yang sama. Untuk menampilkan tombol di halaman detail, tambahkan `githubUrl: "https://github.com/nama-akun/nama-repo"` dan/atau `projectUrl: "https://alamat-project.com"` pada data proyek. Jika salah satu tidak diisi, tombolnya tidak ditampilkan. Kedua tombol membuka tautan di tab baru.
 
 | Proyek | Folder |
 | --- | --- |
@@ -33,3 +33,4 @@ Judul, deskripsi, teknologi, dan urutan kartu proyek dikelola di `js/projects-da
 | FDC Gateway | `fdc-gateway/` |
 | Showroom Mobil | `showroom-mobil/` |
 | Absensi Siswa | `absensi-siswa/` |
+| FDTemplate - Template Admin | `template-admin/` |

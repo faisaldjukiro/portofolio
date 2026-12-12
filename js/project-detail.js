@@ -2,6 +2,7 @@ const detailTitle = document.getElementById("project-detail-title");
 const detailPage = document.querySelector(".project-detail-page");
 const detailDescription = document.getElementById("project-detail-description");
 const detailTags = document.getElementById("project-detail-tags");
+const detailLinks = document.getElementById("project-detail-links");
 const detailContent = document.getElementById("project-detail-content");
 const detailStatus = document.getElementById("project-detail-status");
 const galleryStatus = document.getElementById("project-gallery-status");
@@ -108,6 +109,39 @@ function showScreenshots(project, names) {
   }));
   slideIndex = 0;
   renderSlide();
+}
+
+function renderProjectLinks(project) {
+  const links = [
+    { url: project.projectUrl, label: "Lihat Project", className: "project-detail-link-live" },
+    { url: project.githubUrl, label: "GitHub", className: "project-detail-link-github" },
+  ];
+
+  detailLinks.replaceChildren();
+  links.forEach(({ url, label, className }) => {
+    if (typeof url !== "string" || !url.trim()) return;
+
+    let destination;
+    try {
+      destination = new URL(url);
+    } catch {
+      return;
+    }
+    if (!["https:", "http:"].includes(destination.protocol)) return;
+
+    const link = document.createElement("a");
+    link.className = className;
+    link.href = destination.href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = label;
+    const arrow = document.createElement("span");
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "↗";
+    link.append(arrow);
+    detailLinks.append(link);
+  });
+  detailLinks.hidden = detailLinks.childElementCount === 0;
 }
 
 previousButton.addEventListener("click", () => changeSlide(-1));
@@ -222,6 +256,7 @@ async function loadProjectDetail() {
     item.textContent = tag;
     detailTags.append(item);
   });
+  renderProjectLinks(project);
 
   detailStatus.hidden = true;
   detailContent.hidden = false;

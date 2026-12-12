@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Ilustrasi FDTemplate - Template Admin</title>
+  <desc id="desc">Pratinjau dashboard admin dengan sidebar, kartu statistik, grafik, dan tabel</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1"><stop stop-color="#0e1b2e"/><stop offset="1" stop-color="#173144"/></linearGradient>
+    <linearGradient id="chart" x2="1" y2="1"><stop stop-color="#4a90e2"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#background)"/>
+  <circle cx="619" cy="12" r="135" fill="#2dd4bf" opacity=".09"/>
+  <circle cx="10" cy="356" r="130" fill="#4a90e2" opacity=".09"/>
+  <rect x="30" y="27" width="580" height="306" rx="16" fill="#17283d" stroke="#46657b"/>
+  <path d="M46 27h548a16 16 0 0 1 16 16v24H30V43a16 16 0 0 1 16-16z" fill="#20364b"/>
+  <circle cx="51" cy="47" r="4" fill="#f47b7b"/><circle cx="66" cy="47" r="4" fill="#f3c771"/><circle cx="81" cy="47" r="4" fill="#6bd6a1"/>
+  <text x="101" y="52" fill="#e8f5ff" font-family="Arial,sans-serif" font-size="14" font-weight="700">FDTemplate</text>
+  <rect x="30" y="67" width="134" height="266" fill="#112238"/>
+  <rect x="46" y="87" width="102" height="28" rx="7" fill="#2dd4bf" opacity=".18"/>
+  <rect x="57" y="97" width="11" height="11" rx="2" fill="#2dd4bf"/><text x="76" y="106" fill="#d8f9f4" font-family="Arial,sans-serif" font-size="10" font-weight="700">Dashboard</text>
+  <rect x="56" y="139" width="76" height="6" rx="3" fill="#658198"/><rect x="56" y="164" width="62" height="6" rx="3" fill="#658198"/>
+  <rect x="56" y="189" width="73" height="6" rx="3" fill="#658198"/><rect x="56" y="214" width="56" height="6" rx="3" fill="#658198"/>
+  <rect x="56" y="239" width="69" height="6" rx="3" fill="#658198"/>
+  <text x="184" y="100" fill="#eef8ff" font-family="Arial,sans-serif" font-size="20" font-weight="700">Dashboard Overview</text>
+  <text x="184" y="118" fill="#99b2c7" font-family="Arial,sans-serif" font-size="10">Admin UI untuk React, Vue, dan Next.js</text>
+  <rect x="184" y="137" width="125" height="60" rx="9" fill="#243d53" stroke="#416277"/>
+  <text x="197" y="158" fill="#a8c2d2" font-family="Arial,sans-serif" font-size="10">Users</text><text x="197" y="184" fill="#f0f8ff" font-family="Arial,sans-serif" font-size="23" font-weight="700">12.4k</text>
+  <rect x="321" y="137" width="125" height="60" rx="9" fill="#243d53" stroke="#416277"/>
+  <text x="334" y="158" fill="#a8c2d2" font-family="Arial,sans-serif" font-size="10">Revenue</text><text x="334" y="184" fill="#5ee4c5" font-family="Arial,sans-serif" font-size="23" font-weight="700">+18%</text>
+  <rect x="458" y="137" width="129" height="60" rx="9" fill="#243d53" stroke="#416277"/>
+  <text x="471" y="158" fill="#a8c2d2" font-family="Arial,sans-serif" font-size="10">Orders</text><text x="471" y="184" fill="#f0f8ff" font-family="Arial,sans-serif" font-size="23" font-weight="700">3.2k</text>
+  <rect x="184" y="209" width="258" height="100" rx="10" fill="#20374d" stroke="#416277"/>
+  <text x="198" y="229" fill="#dcecf4" font-family="Arial,sans-serif" font-size="10" font-weight="700">Analitik</text>
+  <path d="M199 288h227M199 263h227M199 238h227" stroke="#3a5369" stroke-width="1"/>
+  <path d="M199 285c24-5 28-35 51-29s23 25 47 13 34-29 57-19 39 22 72-8v47H199z" fill="url(#chart)" opacity=".16"/>
+  <path d="M199 285c24-5 28-35 51-29s23 25 47 13 34-29 57-19 39 22 72-8" fill="none" stroke="url(#chart)" stroke-width="3" stroke-linecap="round"/>
+  <rect x="454" y="209" width="133" height="100" rx="10" fill="#20374d" stroke="#416277"/>
+  <text x="468" y="229" fill="#dcecf4" font-family="Arial,sans-serif" font-size="10" font-weight="700">Aktivitas</text>
+  <circle cx="473" cy="248" r="4" fill="#2dd4bf"/><rect x="485" y="245" width="83" height="6" rx="3" fill="#8ba9bb"/>
+  <circle cx="473" cy="269" r="4" fill="#4a90e2"/><rect x="485" y="266" width="67" height="6" rx="3" fill="#8ba9bb"/>
+  <circle cx="473" cy="290" r="4" fill="#fbbf24"/><rect x="485" y="287" width="76" height="6" rx="3" fill="#8ba9bb"/>
+</svg>

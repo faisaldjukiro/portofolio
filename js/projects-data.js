@@ -1,4 +1,5 @@
 // Sumber data untuk kartu portofolio dan halaman detail.
+// githubUrl dan projectUrl bersifat opsional; tombol detail hanya tampil jika URL diisi.
 window.portfolioProjects = [
   {
     slug: "portal-berita",
@@ -7,6 +8,7 @@ window.portfolioProjects = [
       "Proyek pengembangan portal berita yang saya kerjakan secara end-to-end, mulai dari perancangan UI/UX hingga implementasi frontend dan backend. Aplikasi dirancang dengan tampilan yang responsif, mudah digunakan, dan mendukung pengelolaan konten berita secara efisien.",
     icon: "fas fa-newspaper",
     tags: ["Bootstrap", "CodeIgniter", "JavaScript", "MySQL"],
+    projectUrl: "https://riiljejak.id/",
     fallback: "asset/projects/portal-berita/preview.svg",
     aosDelay: 0,
   },
@@ -143,6 +145,7 @@ window.portfolioProjects = [
       "Aplikasi E-Kinerja ini digunakan untuk memonitor dan menilai kinerja pegawai rumah sakit berdasarkan aktivitas kerja, dan indikator penilaian yang telah ditetapkan. Sistem ini membantu manajemen dalam melakukan evaluasi kinerja secara digital dan terintegrasi.",
     icon: "fas fa-clipboard-check",
     tags: ["Bootstrap", "Laravel", "Java Script", "MySQL"],
+    projectUrl: "https://kinerja.rsaloeisaboe-gorontalokota.com/",
     fallback: "asset/projects/penilaian-e-kinerja/preview.svg",
     aosDelay: 1200,
   },
@@ -163,6 +166,7 @@ window.portfolioProjects = [
       "Portal informasi publik dan admin panel RSUD Aloei Saboe Gorontalo yang dibangun menggunakan Laravel, Inertia.js, Vue, dan Tailwind CSS. Sistem ini mencakup halaman publik seperti profil rumah sakit, layanan, dokter, berita, pengumuman, kontak, survei kepuasan, kalkulator kesehatan, serta admin panel dengan RBAC, CRUD konten, pengelolaan pesan pengunjung, survei, galeri, banner, dan log aktivitas.",
     icon: "fas fa-hospital-user",
     tags: ["Laravel", "Inertia.js", "Vue", "Tailwind CSS", "MySQL"],
+    projectUrl: "https://web.rsaloeisaboe-gorontalokota.com/",
     fallback: "asset/projects/portal-rsud-aloei-saboe/preview.svg",
     aosDelay: 1400,
   },
@@ -192,6 +196,7 @@ window.portfolioProjects = [
       "E-Klaim",
       "MySQL",
     ],
+    projectUrl: "https://simrsv2.rsaloeisaboe-gorontalokota.com/",
     fallback: "asset/projects/sirapi/preview.svg",
     aosDelay: 0,
   },
@@ -210,6 +215,7 @@ window.portfolioProjects = [
       "Tailwind CSS",
       "MySQL",
     ],
+    projectUrl: "https://wagateway.yabautocar.com/",
     fallback: "asset/projects/fdc-gateway/preview.svg",
     aosDelay: 0,
   },
@@ -227,6 +233,7 @@ window.portfolioProjects = [
       "MySQL",
       "WhatsApp Gateway",
     ],
+    projectUrl: "https://yabautocar.com/",
     fallback: "asset/projects/showroom-mobil/preview.svg",
     aosDelay: 0,
   },
@@ -245,7 +252,29 @@ window.portfolioProjects = [
       "QR Code",
       "WhatsApp Gateway",
     ],
+    projectUrl: "https://absensi-siswa.yabautocar.com/",
     fallback: "asset/projects/absensi-siswa/preview.svg",
+    aosDelay: 0,
+  },
+  {
+    slug: "template-admin",
+    title: "FDTemplate - Template Admin",
+    description:
+      "Kumpulan template dashboard admin dalam tiga versi mandiri: React, Vue 3, dan Next.js. Setiap versi menyediakan dashboard, tabel interaktif dengan ekspor data, grafik, kalender, formulir, editor, dan tema terang atau gelap. Proyek ini menggunakan data demo yang disimpan di browser sehingga antarmuka dapat dicoba tanpa backend.",
+    icon: "fas fa-table-columns",
+    tags: [
+      "React",
+      "Vue 3",
+      "Next.js",
+      "TypeScript",
+      "Vite",
+      "Chart.js",
+      "FullCalendar",
+      "TipTap",
+    ],
+    githubUrl: "https://github.com/faisaldjukiro/template-admin-dashboard",
+    projectUrl: "https://template-admin-dashboard-two.vercel.app/",
+    fallback: "asset/projects/template-admin/preview.svg",
     aosDelay: 0,
   },
 ];
