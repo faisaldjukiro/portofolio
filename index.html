@@ -23,6 +23,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 
 
@@ -92,16 +100,39 @@
         </div>
       </div>
     </div>
-    <div class="profile-wrap" data-aos="fade-left">
-      <button id="open-profile-photo" class="profile-photo-button" type="button"
-        aria-label="Perbesar foto Faisal Djukiro" aria-haspopup="dialog">
-        <img src="asset/person.png" alt="Faisal Djukiro" class="profile-pic">
-        <span class="profile-photo-hint" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i> Lihat
-          foto</span>
-      </button>
-      <div class="profile-badge">
-        <i class="fas fa-code"></i>
-        <span>Fullstack Developer</span>
+    <div class="profile-wrap">
+      <svg class="profile-lanyard" viewBox="0 0 600 360" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="profile-strap-color" x1="0" x2="1">
+            <stop offset="0" stop-color="#07535d" />
+            <stop offset="0.48" stop-color="#37d7cf" />
+            <stop offset="1" stop-color="#0b6674" />
+          </linearGradient>
+        </defs>
+        <path class="profile-strap-shadow" d="M 240 8 C 240 58 272 104 300 155 C 328 104 360 58 360 8" />
+        <path class="profile-strap-main" d="M 240 8 C 240 58 272 104 300 155 C 328 104 360 58 360 8" />
+        <path class="profile-strap-stitch" d="M 240 8 C 240 58 272 104 300 155 C 328 104 360 58 360 8" />
+      </svg>
+      <div class="profile-clip" aria-hidden="true"></div>
+      <div class="profile-3d-stage">
+        <div class="profile-id-card">
+          <button class="profile-photo-front" type="button" aria-label="Balik kartu foto Faisal Djukiro">
+            <img src="asset/person.png" alt="Faisal Djukiro" class="profile-pic" draggable="false">
+          </button>
+          <div class="profile-id-back" aria-hidden="true">
+            <span class="profile-id-back-logo">FDC</span>
+            <span class="profile-id-back-rule"></span>
+            <span class="profile-id-back-title">Faisal Djukiro</span>
+            <span class="profile-id-back-subtitle">Fullstack Developer</span>
+            <p class="profile-id-back-about">Saya membangun aplikasi web dan mobile dari antarmuka hingga backend,
+              dengan fokus pada tampilan yang rapi dan pengalaman yang nyaman.</p>
+            <span class="profile-id-back-detail">WEB · MOBILE · UI/UX</span>
+            <button id="open-profile-photo" class="profile-flip-button profile-back-photo-button" type="button"
+              tabindex="-1" aria-label="Perbesar foto Faisal Djukiro" aria-haspopup="dialog"><i
+                class="fas fa-magnifying-glass-plus" aria-hidden="true"></i> Perbesar foto</button>
+            <span class="profile-id-back-hint">Klik kartu untuk kembali ke foto</span>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -680,6 +711,7 @@
   <script src="js/projects-data.js"></script>
   <script src="js/project-images.js"></script>
   <script src="js/script.js"></script>
+  <script type="module" src="js/profile-card-3d.js"></script>
   <script src="js/floating-actions.js"></script>
 </body>
 
