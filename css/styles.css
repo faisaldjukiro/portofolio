@@ -3027,3 +3027,95 @@ html, body {
     overflow-x: hidden;
   }
 }
+
+@media (max-width: 576px) {
+  .profile-wrap {
+    width: min(78vw, 310px);
+  }
+
+  .profile-lanyard {
+    top: -112px;
+    height: 280px;
+  }
+
+  .profile-id-card {
+    padding: 0.3rem;
+    border-radius: 1.15rem;
+  }
+
+  .profile-photo-front {
+    aspect-ratio: 4 / 5;
+    border: 0;
+    border-radius: 0.9rem;
+  }
+
+  .profile-id-back {
+    gap: 0.38rem;
+    padding: 1rem;
+    border-radius: 1.15rem;
+  }
+
+  .profile-id-back-logo {
+    font-size: 3.25rem;
+  }
+
+  .profile-id-back-rule {
+    margin: 0.25rem 0;
+  }
+
+  .profile-id-back-title {
+    font-size: 1.3rem;
+  }
+
+  .profile-id-back-subtitle {
+    font-size: 0.78rem;
+  }
+
+  .profile-id-back-about {
+    margin-top: 0.3rem;
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .profile-id-back-detail {
+    margin-top: 0.35rem;
+    font-size: 0.61rem;
+  }
+
+  .profile-back-photo-button {
+    margin-top: 0.2rem;
+    font-size: 0.76rem;
+  }
+
+  .profile-id-back-hint {
+    margin-top: 0.1rem;
+    font-size: 0.6rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .profile-wrap {
+    width: min(84vw, 280px);
+  }
+
+  .profile-id-back {
+    gap: 0.3rem;
+    padding: 0.8rem;
+  }
+
+  .profile-id-back-logo {
+    font-size: 2.75rem;
+  }
+
+  .profile-id-back-about {
+    margin-top: 0.15rem;
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+
+  .profile-id-back-detail,
+  .profile-back-photo-button,
+  .profile-id-back-hint {
+    margin-top: 0.15rem;
+  }
+}
