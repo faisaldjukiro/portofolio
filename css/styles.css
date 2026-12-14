@@ -552,7 +552,7 @@ section {
   position: relative;
   flex: 0 0 360px;
   width: 360px;
-  aspect-ratio: 1;
+  aspect-ratio: 3 / 4;
   padding: 0.55rem;
   border: 1px solid rgba(127, 191, 255, 0.42);
   border-radius: 1.6rem;
@@ -565,6 +565,7 @@ section {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
   border-radius: 1.15rem;
   display: block;
   background: var(--surface);
@@ -652,7 +653,7 @@ section {
 
 .profile-dialog {
   inset: 0;
-  width: min(520px, calc(100vw - 2rem));
+  width: min(450px, calc(100vw - 2rem));
   max-width: none;
   max-height: calc(100dvh - 2rem);
   margin: auto;
@@ -663,13 +664,12 @@ section {
   color: var(--light);
   background: #101c2d;
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
-  opacity: 0;
+  opacity: 1;
   transform: translateY(20px) scale(0.9);
-  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .profile-dialog.is-visible {
-  opacity: 1;
   transform: translateY(0) scale(1);
 }
 
@@ -681,9 +681,10 @@ section {
 .profile-dialog img {
   display: block;
   width: 100%;
-  max-height: min(68dvh, 500px);
-  aspect-ratio: 1;
-  object-fit: cover;
+  max-height: min(70dvh, 600px);
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  object-position: center top;
   border-radius: 0.8rem;
 }
 
