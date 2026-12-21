@@ -298,7 +298,7 @@ async function loadProjectDetail() {
     detailCategories.append(item);
   });
   detailDescription.textContent = project.description;
-  document.title = `${project.title} - Faisal Djukiro`;
+  document.title = `${project.title} | DjukiroTech`;
   document.querySelector('meta[name="description"]').content = project.description.slice(0, 160);
 
   project.tags.forEach((tag) => {
