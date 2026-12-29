@@ -243,8 +243,8 @@ if (portfolioGrid && Array.isArray(window.portfolioProjects)) {
     const card = document.createElement("article");
     card.className = "project-card";
     card.id = `project-${project.slug}`;
-    card.dataset.aos = "fade-up";
-    if (project.aosDelay) card.dataset.aosDelay = project.aosDelay;
+    card.dataset.reveal = "";
+    card.style.setProperty("--reveal-delay", `${(index % 3) * 75}ms`);
 
     const media = document.createElement("div");
     media.className = "project-card-media";
@@ -318,6 +318,7 @@ if (window.AOS) {
   AOS.init({
     duration: 800,
     once: true,
+    disable: () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   });
 }
 

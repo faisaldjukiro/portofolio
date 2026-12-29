@@ -1,5 +1,6 @@
 // Initialize particles.js
 window.addEventListener("load", function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (typeof window.particlesJS !== "function") return;
   particlesJS("particles-js", {
     particles: {

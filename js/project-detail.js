@@ -79,14 +79,15 @@ function renderThumbnails() {
     image.loading = "lazy";
     button.append(image);
     button.addEventListener("click", () => {
+      const direction = index > slideIndex ? 1 : -1;
       slideIndex = index;
-      renderSlide();
+      renderSlide(direction);
     });
     thumbnailStrip.append(button);
   });
 }
 
-function renderSlide() {
+function renderSlide(direction = 0) {
   const slide = slides[slideIndex];
   if (!slide) return showGalleryMessage("Gambar proyek belum tersedia.");
 
@@ -109,11 +110,16 @@ function renderSlide() {
   });
   carouselImage.alt = alt;
   lightboxImage.alt = alt;
+  carouselImage.classList.remove("from-left", "from-right");
   carouselImage.onload = () => {
     if (carouselImage.getAttribute("src") !== slide.src) return;
     const isPortrait = carouselImage.naturalHeight > carouselImage.naturalWidth * 1.2;
     detailPage.classList.toggle("project-detail-page-portrait", isPortrait);
     carousel.classList.toggle("project-carousel-portrait", isPortrait);
+    if (direction && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      void carouselImage.offsetWidth;
+      carouselImage.classList.add(direction > 0 ? "from-right" : "from-left");
+    }
   };
   carouselImage.onerror = () => {
     if (carouselImage.getAttribute("src") !== slide.src) return;
@@ -133,7 +139,7 @@ function renderSlide() {
 function changeSlide(direction) {
   if (slides.length < 2) return;
   slideIndex = (slideIndex + direction + slides.length) % slides.length;
-  renderSlide();
+  renderSlide(direction);
 }
 
 function showScreenshots(project, names) {
