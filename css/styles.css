@@ -335,30 +335,23 @@ nav a:hover::after {
   color: #061725;
 }
 
-.portfolio-nav .nav-scroll-progress {
-  left: 18px;
-  right: 18px;
-  bottom: 2px;
-  height: 2px;
-  border-radius: 999px;
-}
-
 @media (max-width: 980px) and (min-width: 769px) {
   .portfolio-nav .nav-logo-wordmark { display: none; }
   .portfolio-nav .nav-links a { padding-inline: 0.68rem; }
 }
 
 .project-detail-nav {
-  background: rgba(10, 20, 34, 0.9);
+  background: none;
 }
 
 .project-detail-nav .nav-inner {
-  width: min(100%, 1480px);
+  width: max-content;
+  max-width: 100%;
 }
 
 .project-detail-nav-label {
-  padding-left: 0.9rem;
-  border-left: 1px solid rgba(127, 191, 255, 0.28);
+  padding-left: 0;
+  border-left: 0;
   color: var(--gray);
   font-size: 0.72rem;
   font-weight: 600;
@@ -371,10 +364,10 @@ nav a:hover::after {
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
-  min-height: 2.7rem;
-  padding: 0.6rem 0.95rem;
+  min-height: 2.5rem;
+  padding: 0.55rem 1rem;
   border: 1px solid rgba(45, 212, 191, 0.3);
-  border-radius: 0.7rem;
+  border-radius: 999px;
   color: #dffcf8;
   background: rgba(45, 212, 191, 0.09);
   font-size: 0.85rem;
@@ -446,6 +439,21 @@ nav a:hover::after {
   right: max(1.25rem, env(safe-area-inset-right));
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
+}
+
+.floating-action-up::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  padding: 3px;
+  border-radius: 50%;
+  background: conic-gradient(#7fbfff 0%, #2dd4bf var(--scroll-progress, 0%),
+    rgba(127, 191, 255, 0.24) var(--scroll-progress, 0%) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
   pointer-events: none;
 }
 
@@ -1607,18 +1615,10 @@ h2::after {
   min-height: 245px;
   overflow: hidden;
   padding: 1.55rem;
-  border: 1px solid rgba(127, 191, 255, 0.2);
+  border: 1px solid rgba(127, 191, 255, 0.28);
   border-radius: 1.1rem;
   background: linear-gradient(145deg, rgba(31, 50, 76, 0.96), rgba(13, 28, 45, 0.96));
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
-}
-
-.skill-focus-card::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  background: var(--gradient);
 }
 
 .skill-focus-icon {
@@ -1724,6 +1724,7 @@ h2::after {
 }
 
 .skill-box {
+  position: relative;
   display: grid;
   grid-template-columns: 2.75rem minmax(0, 1fr);
   align-content: center;
@@ -1731,8 +1732,9 @@ h2::after {
   column-gap: 0.8rem;
   min-width: 0;
   min-height: 76px;
+  overflow: hidden;
   padding: 0.8rem;
-  border: 1px solid rgba(127, 191, 255, 0.16);
+  border: 1px solid rgba(127, 191, 255, 0.25);
   border-radius: 0.9rem;
   background: rgba(21, 35, 55, 0.87);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.13);
@@ -2028,6 +2030,12 @@ h2::after {
   gap: 1.5rem;
 }
 
+@property --project-border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
 .project-card {
   display: flex;
   flex-direction: column;
@@ -2035,9 +2043,59 @@ h2::after {
   border-radius: 1.15rem;
   overflow: hidden;
   transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-  border: 1px solid rgba(127, 191, 255, 0.16);
+  border: 1px solid rgba(127, 191, 255, 0.28);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
   position: relative;
+}
+
+:is(.project-card, .skill-focus-card, .skill-box, .project-detail-gallery, .project-detail-copy, .profile-id-card, .profile-id-back)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border: 2px solid transparent;
+  border-radius: inherit;
+  background: conic-gradient(from var(--project-border-angle),
+    rgba(127, 191, 255, 0.32),
+    rgba(45, 212, 191, 0.28) 24%,
+    rgba(45, 212, 191, 0.92) 42%,
+    #d5fbff 47%,
+    rgba(74, 144, 226, 0.8) 53%,
+    rgba(127, 191, 255, 0.28) 72%,
+    rgba(127, 191, 255, 0.32)) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.skill-box::before {
+  border-width: 1px;
+}
+
+:is(.profile-id-card, .profile-id-back)::before {
+  transform: translateZ(3px);
+  backface-visibility: hidden;
+}
+
+@keyframes project-border-orbit {
+  to { --project-border-angle: 360deg; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.project-card, .skill-focus-card, .skill-box, .project-detail-gallery, .project-detail-copy).border-in-view::before,
+  :is(.project-card, .skill-focus-card, .skill-box, .project-detail-gallery, .project-detail-copy):hover::before,
+  :is(.project-card, .skill-focus-card, .skill-box, .project-detail-gallery, .project-detail-copy):focus-within::before,
+  .profile-wrap:not(.profile-3d-ready) :is(.profile-id-card, .profile-id-back)::before {
+    animation: project-border-orbit 8s linear infinite;
+  }
+
+  :is(.project-card, .skill-focus-card, .skill-box, .project-detail-gallery, .project-detail-copy):hover::before,
+  :is(.project-card, .skill-focus-card, .skill-box, .project-detail-gallery, .project-detail-copy):focus-within::before,
+  .profile-wrap:not(.profile-3d-ready) :is(.profile-id-card, .profile-id-back):hover::before {
+    animation-duration: 3.5s;
+  }
 }
 
 .project-card[hidden] {
@@ -2372,8 +2430,9 @@ h2::after {
 
 .project-detail-gallery,
 .project-detail-copy {
+  position: relative;
   background: linear-gradient(150deg, rgba(28, 45, 68, 0.97), rgba(17, 28, 46, 0.96));
-  border: 1px solid rgba(127, 191, 255, 0.2);
+  border: 1px solid rgba(127, 191, 255, 0.28);
   border-radius: 1.15rem;
   overflow: hidden;
   box-shadow: 0 20px 54px rgba(0, 0, 0, 0.24);
@@ -2658,16 +2717,6 @@ h2::after {
 .project-detail-copy {
   position: relative;
   padding: 1.6rem;
-}
-
-.project-detail-copy::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 3px;
-  background: var(--gradient);
 }
 
 .project-detail-copy h2 {
@@ -3518,17 +3567,6 @@ html, body {
 }
 
 .project-lightbox[open] { animation: gallery-lightbox-open 0.24s ease-out; }
-
-.nav-scroll-progress {
-  position: absolute;
-  inset: auto 0 0;
-  height: 3px;
-  background: var(--gradient);
-  box-shadow: 0 0 12px rgba(45, 212, 191, 0.5);
-  transform: scaleX(0);
-  transform-origin: left center;
-  pointer-events: none;
-}
 
 .cursor-glow {
   position: fixed;

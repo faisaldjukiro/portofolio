@@ -3,29 +3,6 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
-  const nav = document.querySelector(".site-nav");
-  if (nav) {
-    const progress = document.createElement("span");
-    progress.className = "nav-scroll-progress";
-    progress.setAttribute("aria-hidden", "true");
-    (nav.classList.contains("portfolio-nav") ? nav.querySelector(".nav-inner") : nav).append(progress);
-
-    let progressFrame = 0;
-    const updateProgress = () => {
-      progressFrame = 0;
-      const distance = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0;
-      progress.style.transform = `scaleX(${ratio})`;
-    };
-    const queueProgress = () => {
-      if (!progressFrame) progressFrame = requestAnimationFrame(updateProgress);
-    };
-    window.addEventListener("scroll", queueProgress, { passive: true });
-    window.addEventListener("resize", queueProgress, { passive: true });
-    window.addEventListener("load", queueProgress, { once: true });
-    queueProgress();
-  }
-
   const cards = document.querySelectorAll(".project-card[data-reveal], .experience-card[data-experience-reveal]");
   if (cards.length && "IntersectionObserver" in window && !reducedMotion.matches) {
     document.documentElement.classList.add("motion-ready");
@@ -42,6 +19,18 @@
       }
       observer.observe(card);
     });
+  }
+
+  const borderCards = document.querySelectorAll(
+    ".project-card, .skill-focus-card, .skill-box, .project-detail-gallery, .project-detail-copy"
+  );
+  if (borderCards.length && "IntersectionObserver" in window && !reducedMotion.matches) {
+    const borderObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("border-in-view", entry.isIntersecting);
+      });
+    }, { rootMargin: "60px 0px", threshold: 0.01 });
+    borderCards.forEach((card) => borderObserver.observe(card));
   }
 
   if (!finePointer.matches || reducedMotion.matches) return;
