@@ -545,12 +545,12 @@ function showProjectFromHash() {
   if (!card?.classList.contains("project-card")) return;
 
   requestAnimationFrame(() => {
-    const navHeight = document.querySelector(".site-nav").getBoundingClientRect().height;
+    const navBottom = document.querySelector(".site-nav").getBoundingClientRect().bottom;
     let cardTop = 0;
     for (let element = card; element; element = element.offsetParent) {
       cardTop += element.offsetTop;
     }
-    const top = cardTop - navHeight - 20;
+    const top = cardTop - navBottom - 20;
     window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
     card.classList.add("project-card-returned");
     clearTimeout(projectReturnTimer);
@@ -599,11 +599,11 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     if (!target) return;
 
     event.preventDefault();
-    const navHeight = document.querySelector(".site-nav").getBoundingClientRect().height;
+    const navBottom = document.querySelector(".site-nav").getBoundingClientRect().bottom;
     const heading = target.querySelector("h2") || target;
     const top = target.id === "home"
       ? 0
-      : window.scrollY + heading.getBoundingClientRect().top - navHeight - 16;
+      : window.scrollY + heading.getBoundingClientRect().top - navBottom - 16;
     if (window.location.protocol !== "file:" && window.location.hash !== href) {
       history.pushState(null, "", href);
     }

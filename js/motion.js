@@ -8,7 +8,7 @@
     const progress = document.createElement("span");
     progress.className = "nav-scroll-progress";
     progress.setAttribute("aria-hidden", "true");
-    nav.append(progress);
+    (nav.classList.contains("portfolio-nav") ? nav.querySelector(".nav-inner") : nav).append(progress);
 
     let progressFrame = 0;
     const updateProgress = () => {
